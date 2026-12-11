@@ -84,23 +84,19 @@
     </style>
   </head>
   <body class="bg-[#090A09] text-[#F5F6F3] antialiased selection:bg-[#D4FF2A] selection:text-[#090A09]">
-    <!-- Fixed 3D Particle Vortex Background -->
     <div id="particle-bg" aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden"></div>
 
-    <!-- Top Navigation Bar -->
     <header class="sticky top-0 z-40 border-b border-white/8 bg-[#090A09]/90">
       <div class="mx-auto flex max-w-[1280px] items-center justify-between gap-8 px-5 py-4 md:px-10">
         <a href="#top" class="font-display whitespace-nowrap shrink-0 text-base font-extrabold tracking-tight text-[#F5F6F3]">
           iPhone 18 Pro
         </a>
-
         <nav aria-label="Основная навигация" class="hidden items-center gap-7 md:flex">
           <a href="#architecture" class="whitespace-nowrap shrink-0 text-xs font-semibold tracking-wider text-neutral-300 uppercase transition-colors hover:text-[#D4FF2A]">Технологии</a>
           <a href="#models-3d" class="whitespace-nowrap shrink-0 text-xs font-semibold tracking-wider text-neutral-300 uppercase transition-colors hover:text-[#D4FF2A]">3D-модель</a>
           <a href="#specs" class="whitespace-nowrap shrink-0 text-xs font-semibold tracking-wider text-neutral-300 uppercase transition-colors hover:text-[#D4FF2A]">Характеристики</a>
           <a href="#plans" class="whitespace-nowrap shrink-0 text-xs font-semibold tracking-wider text-neutral-300 uppercase transition-colors hover:text-[#D4FF2A]">Цены</a>
         </nav>
-
         <a href="#preorder" class="whitespace-nowrap shrink-0 rounded-full bg-[#D4FF2A] px-5 py-2.5 text-xs font-extrabold tracking-wide text-[#090A09] uppercase transition-colors hover:bg-[#e3ff70]">
           Предзаказ
         </a>
@@ -108,7 +104,6 @@
     </header>
 
     <main id="top">
-      <!-- Section 1: Hero Viewport -->
       <section class="relative z-10 mx-auto flex min-h-[calc(100vh-73px)] max-w-[1280px] flex-col justify-between px-5 pt-10 pb-10 md:px-10 md:pt-14 md:pb-12">
         <div class="relative flex flex-1 flex-col items-center justify-center">
           <h1 class="font-display pointer-events-none relative z-10 text-center text-[clamp(2.5rem,9vw,7.5rem)] leading-[0.94] font-black tracking-tight text-[#F5F6F3] uppercase text-balance">
@@ -116,7 +111,6 @@
           </h1>
           <div id="hero-3d-stage" class="relative z-20 mt-4 h-[340px] w-full max-w-[540px] cursor-grab active:cursor-grabbing sm:h-[400px]" aria-label="3D-модель iPhone 18 Pro"></div>
         </div>
-
         <div class="relative z-20 mt-4 flex flex-col gap-6 border-t border-white/10 pt-6 sm:flex-row sm:items-end sm:justify-between">
           <div class="max-w-md space-y-1.5 text-xs leading-relaxed font-medium text-neutral-300 sm:text-sm">
             <p>Титан Grade 5 · Чип Apple A20 Pro (2 нм) · Память 16 ГБ</p>
@@ -131,7 +125,6 @@
         </div>
       </section>
 
-      <!-- Section 2: Manifesto -->
       <section class="relative z-10 mx-auto max-w-[1100px] px-5 py-24 text-center md:px-10 md:py-36">
         <p class="font-display text-[clamp(1.35rem,3.1vw,2.75rem)] leading-[1.24] font-extrabold tracking-tight text-[#F5F6F3] uppercase text-balance">
           КОГДА СМАРТФОН СТАНОВИТСЯ ПРОДОЛЖЕНИЕМ РАЗУМА? КОГДА КАЖДЫЙ НАНОМЕТР КРЕМНИЯ A20 PRO РАБОТАЕТ НА ПРЕДЕЛЕ, ТИТАН ДЫШИТ СВЕТОМ, А ЭКРАН ОТКЛИКАЕТСЯ МГНОВЕННО.
@@ -141,10 +134,9 @@
         </p>
       </section>
 
-      <!-- Section 3: 3D Tilted Showcase Wall -->
       <section id="architecture" class="relative z-10 mx-auto max-w-[1280px] px-5 py-24 md:px-10 md:py-32">
         <div class="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-3xl">
+          <div class="max-w-3xl">
             <p class="text-xs font-medium tracking-[0.18em] text-[#D4FF2A] uppercase">Инженерный прорыв · 8 ключевых технологий</p>
             <h2 class="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#F5F6F3] sm:text-5xl text-balance">АРХИТЕКТУРА НОВОЙ ЭРЫ</h2>
           </div>
@@ -155,7 +147,6 @@
         <div id="showcase-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 [perspective:1400px]"></div>
       </section>
 
-      <!-- Section 4: Interactive 3D Carousel & Telemetry Console -->
       <section id="models-3d" class="relative z-10 mx-auto max-w-[1280px] px-5 py-24 md:px-10 md:py-32">
         <div class="mx-auto max-w-3xl text-center">
           <p class="text-xs font-medium tracking-[0.18em] text-[#D4FF2A] uppercase">Интерактивная 3D-лаборатория</p>
@@ -170,7 +161,6 @@
           <div id="studio-hud-badge" class="pointer-events-none absolute top-4 left-4 z-10 flex items-center gap-3 rounded-xl border border-white/10 bg-[#111310]/90 px-3.5 py-2 text-xs text-neutral-300"></div>
           <div id="studio-3d-stage" class="h-full w-full cursor-grab active:cursor-grabbing" aria-label="Интерактивная 3D-сцена iPhone 18 Pro"></div>
 
-          <!-- Collapsible Bottom Dock -->
           <div class="pointer-events-none absolute inset-x-0 bottom-3 z-20 flex flex-col items-center px-3">
             <button id="toggle-dock-btn" type="button" class="pointer-events-auto mb-1.5 inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#121412]/95 px-3 py-1 text-[11px] font-medium text-neutral-300 transition-colors hover:border-[#D4FF2A]/50 hover:text-white">
               Скрыть панель
@@ -192,11 +182,9 @@
           </div>
         </div>
 
-        <!-- Telemetry Console -->
         <div id="telemetry-console" class="mt-6 rounded-2xl border border-white/10 bg-[#121412]/95 p-6 md:p-8"></div>
       </section>
 
-      <!-- Section 5: Detailed Technical Specifications -->
       <section id="specs" class="relative z-10 mx-auto max-w-[1280px] px-5 py-24 md:px-10 md:py-28">
         <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
@@ -208,7 +196,6 @@
         <div id="spec-cards-grid" class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2"></div>
       </section>
 
-      <!-- Section 6: Configurations & Pricing -->
       <section id="plans" class="relative z-10 mx-auto max-w-[1280px] px-5 py-24 md:px-10 md:py-32">
         <div class="mx-auto max-w-2xl text-center">
           <p class="text-xs font-medium tracking-[0.18em] text-[#D4FF2A] uppercase">Модификации и память</p>
@@ -218,7 +205,6 @@
         <div id="plans-grid" class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3"></div>
       </section>
 
-      <!-- Section 7: Preorder Configurator -->
       <section id="preorder" class="relative z-10 mx-auto max-w-[1280px] px-5 py-24 md:px-10 md:py-32">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           <div class="lg:col-span-5">
@@ -242,7 +228,6 @@
               </div>
             </div>
           </div>
-
           <div id="preorder-panel" class="rounded-3xl border border-white/12 bg-[#121412]/95 p-6 md:p-8 lg:col-span-7"></div>
         </div>
       </section>
@@ -264,7 +249,6 @@
       </div>
     </footer>
 
-    <!-- Tile Modal -->
     <div id="tile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4" role="dialog" aria-modal="true">
       <div id="tile-modal-card" class="w-full max-w-lg rounded-2xl border border-white/15 bg-[#121412] p-6 text-[#F5F6F3] shadow-2xl md:p-8"></div>
     </div>
@@ -275,7 +259,6 @@
       import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
       import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
 
-      /* ---------------- DATA ---------------- */
       const FINISHES = [
         { id: 'titanium-natural', name: 'Натуральный титан', shortName: 'Натуральный', frameHex: '#8E8B84', backHex: '#353431', accentHex: '#C7C3BA' },
         { id: 'titanium-black', name: 'Космический чёрный', shortName: 'Чёрный', frameHex: '#252729', backHex: '#131416', accentHex: '#43474D' },
@@ -284,141 +267,36 @@
       ];
 
       const SHOWCASE_TILES = [
-        {
-          id: 'tile-a20-pro', kicker: 'Кремний 2 нм', title: 'Процессор Apple A20 Pro', metric: '4.6 ГГц · 45 TOPS',
-          subtitle: 'Первый мобильный чип на техпроцессе 2 нм GAA с аппаратными ядрами трассировки лучей третьего поколения.',
-          theme: 'dark', highlights: ['8-ядерный CPU (2 производительных + 6 энергоэффективных)', '6-ядерный GPU с Mesh Shading и динамическим кэшированием', '32-ядерный Neural Engine для локальных моделей на устройстве']
-        },
-        {
-          id: 'tile-display', kicker: 'Дисплей LTPO4', title: 'ProMotion 1–144 Гц без выреза', metric: '3200 нит · Under-Display Face ID',
-          subtitle: 'Монолитная панель OLED Tandem без Dynamic Island: инфракрасные датчики полностью скрыты под матрицей.',
-          theme: 'light', highlights: ['Разрешение 2622×1206 (Pro) / 2868×1320 (Pro Max), 460 ppi', 'Рамки толщиной 0.95 мм по всему периметру экрана', 'Антибликовое нанопокрытие Ceramic Shield 2 (на 45% прочнее)']
-        },
-        {
-          id: 'tile-camera', kicker: 'Оптика Fusion Pro', title: 'Тройная система 200 + 48 + 48 МП', metric: '10× оптический зум · f/1.4–f/4.0',
-          subtitle: 'Переменная механическая диафрагма на основном 1-дюймовом сенсоре и тетрапризменный перископ нового поколения.',
-          theme: 'dark', highlights: ['Основной модуль 200 МП с переменной 7-лепестковой диафрагмой', 'Сверхширокоугольный 48 МП с макрофокусировкой от 1.5 см', 'Перископ 48 МП с эквивалентом 120–240 мм и двойной стабилизацией']
-        },
-        {
-          id: 'tile-thermal', kicker: 'Охлаждение', title: 'Графеновая испарительная камера', metric: '-38% нагрева под нагрузкой',
-          subtitle: 'Цельнопаяная медная испарительная камера в паре с графеновым теплоотводом удерживает пиковый FPS без троттлинга.',
-          theme: 'light', highlights: ['Стабильные 120 кадров/с в консольных AAA-проектах и 8K ProRes', 'Равномерное распределение тепла по всей площади титановой рамы', 'Сниженное сопротивление заряду при быстрой 45-ваттной подпитке']
-        },
-        {
-          id: 'tile-battery', kicker: 'Энергия', title: 'Кремний-углеродный аккумулятор', metric: '5200 мАч · до 39 часов видео',
-          subtitle: 'Высокоплотная ячейка Si-C с многоуровневым контроллером питания продлевает автономность на 26% в том же объёме.',
-          theme: 'dark', highlights: ['Быстрая проводная зарядка USB-C до 50% за 17 минут (45 Вт)', 'Беспроводная MagSafe Qi2.2 мощностью до 30 Вт', 'Ресурс 1500 циклов с сохранением 85% номинальной ёмкости']
-        },
-        {
-          id: 'tile-chassis', kicker: 'Материалы', title: 'Титановый монокок Grade 5', metric: '7.65 мм · IP69K защита',
-          subtitle: 'Бесшовная рама с микротекстурированной гранью, сенсорной кнопкой Camera Control 2 и программируемой Action Key.',
-          theme: 'lime', highlights: ['Титановый сплав Ti-6Al-4V с алмазоподобным защитным слоем', 'Защита от воды и струй под давлением по стандарту IP69K', 'Масса 194 г (Pro) при повышенной жёсткости на кручение']
-        },
-        {
-          id: 'tile-modem', kicker: 'Связь C2 + Wi-Fi 7', title: 'Собственный 5G-модем Apple C2', metric: '12.5 Гбит/с · Спутниковый 5G NTN',
-          subtitle: 'Поддержка mmWave, Sub-6 ГГц, Wi-Fi 7 (320 МГц) и двусторонняя спутниковая связь для передачи данных вне сети.',
-          theme: 'dark', highlights: ['Ultra Wideband (UWB) чип 3-го поколения с точностью до 10 см', 'Два активных eSIM-профиля с интеллектуальным переключением', 'Порт USB-C 4 (40 Гбит/с) для прямой записи на внешний SSD']
-        },
-        {
-          id: 'tile-audio', kicker: 'Акустика Studio', title: '4 микрофона и Spatial Audio', metric: '24-бит / 192 кГц · SNR 72 дБ',
-          subtitle: 'Массив студийных микрофонов с нейрошумоподавлением ветра и поддержкой многоканального микширования Audio Mix.',
-          theme: 'light', highlights: ['Запись объёмного звука без потерь в формате Spatial FLAC', 'Симметричные стереодинамики с расширенным басовым каналом', 'Аппаратное разделение голоса и фона прямо во время съёмки']
-        }
+        { id: 'tile-a20-pro', kicker: 'Кремний 2 нм', title: 'Процессор Apple A20 Pro', metric: '4.6 ГГц · 45 TOPS', subtitle: 'Первый мобильный чип на техпроцессе 2 нм GAA с аппаратными ядрами трассировки лучей третьего поколения.', theme: 'dark', highlights: ['8-ядерный CPU (2 производительных + 6 энергоэффективных)', '6-ядерный GPU с Mesh Shading и динамическим кэшированием', '32-ядерный Neural Engine для локальных моделей на устройстве'] },
+        { id: 'tile-display', kicker: 'Дисплей LTPO4', title: 'ProMotion 1–144 Гц без выреза', metric: '3200 нит · Under-Display Face ID', subtitle: 'Монолитная панель OLED Tandem без Dynamic Island: инфракрасные датчики полностью скрыты под матрицей.', theme: 'light', highlights: ['Разрешение 2622×1206 (Pro) / 2868×1320 (Pro Max), 460 ppi', 'Рамки толщиной 0.95 мм по всему периметру экрана', 'Антибликовое нанопокрытие Ceramic Shield 2 (на 45% прочнее)'] },
+        { id: 'tile-camera', kicker: 'Оптика Fusion Pro', title: 'Тройная система 200 + 48 + 48 МП', metric: '10× оптический зум · f/1.4–f/4.0', subtitle: 'Переменная механическая диафрагма на основном 1-дюймовом сенсоре и тетрапризменный перископ нового поколения.', theme: 'dark', highlights: ['Основной модуль 200 МП с переменной 7-лепестковой диафрагмой', 'Сверхширокоугольный 48 МП с макрофокусировкой от 1.5 см', 'Перископ 48 МП с эквивалентом 120–240 мм и двойной стабилизацией'] },
+        { id: 'tile-thermal', kicker: 'Охлаждение', title: 'Графеновая испарительная камера', metric: '-38% нагрева под нагрузкой', subtitle: 'Цельнопаяная медная испарительная камера в паре с графеновым теплоотводом удерживает пиковый FPS без троттлинга.', theme: 'light', highlights: ['Стабильные 120 кадров/с в консольных AAA-проектах и 8K ProRes', 'Равномерное распределение тепла по всей площади титановой рамы', 'Сниженное сопротивление заряду при быстрой 45-ваттной подпитке'] },
+        { id: 'tile-battery', kicker: 'Энергия', title: 'Кремний-углеродный аккумулятор', metric: '5200 мАч · до 39 часов видео', subtitle: 'Высокоплотная ячейка Si-C с многоуровневым контроллером питания продлевает автономность на 26% в том же объёме.', theme: 'dark', highlights: ['Быстрая проводная зарядка USB-C до 50% за 17 минут (45 Вт)', 'Беспроводная MagSafe Qi2.2 мощностью до 30 Вт', 'Ресурс 1500 циклов с сохранением 85% номинальной ёмкости'] },
+        { id: 'tile-chassis', kicker: 'Материалы', title: 'Титановый монокок Grade 5', metric: '7.65 мм · IP69K защита', subtitle: 'Бесшовная рама с микротекстурированной гранью, сенсорной кнопкой Camera Control 2 и программируемой Action Key.', theme: 'lime', highlights: ['Титановый сплав Ti-6Al-4V с алмазоподобным защитным слоем', 'Защита от воды и струй под давлением по стандарту IP69K', 'Масса 194 г (Pro) при повышенной жёсткости на кручение'] },
+        { id: 'tile-modem', kicker: 'Связь C2 + Wi-Fi 7', title: 'Собственный 5G-модем Apple C2', metric: '12.5 Гбит/с · Спутниковый 5G NTN', subtitle: 'Поддержка mmWave, Sub-6 ГГц, Wi-Fi 7 (320 МГц) и двусторонняя спутниковая связь для передачи данных вне сети.', theme: 'dark', highlights: ['Ultra Wideband (UWB) чип 3-го поколения с точностью до 10 см', 'Два активных eSIM-профиля с интеллектуальным переключением', 'Порт USB-C 4 (40 Гбит/с) для прямой записи на внешний SSD'] },
+        { id: 'tile-audio', kicker: 'Акустика Studio', title: '4 микрофона и Spatial Audio', metric: '24-бит / 192 кГц · SNR 72 дБ', subtitle: 'Массив студийных микрофонов с нейрошумоподавлением ветра и поддержкой многоканального микширования Audio Mix.', theme: 'light', highlights: ['Запись объёмного звука без потерь в формате Spatial FLAC', 'Симметричные стереодинамики с расширенным басовым каналом', 'Аппаратное разделение голоса и фона прямо во время съёмки'] }
       ];
 
       const MODULE_ITEMS = [
-        {
-          id: 'mod-chassis', category: 'chassis', name: 'Титановый корпус и Under-Display OLED',
-          score: 99, scoreLabel: 'Индекс прочности и эргономики', barPercent: 99, finishId: 'titanium-natural', explodeTarget: 0, cameraPreset: 'hero',
-          specs: [{ label: 'Толщина корпуса', value: '7.65 мм' }, { label: 'Рамка экрана', value: '0.95 мм' }, { label: 'Пиковая яркость', value: '3200 нит' }, { label: 'Класс защиты', value: 'IP69K' }],
-          summary: 'Рама из титана Grade 5 соединена с задним матовым стеклом методом диффузионной сварки. Подэкранный модуль Face ID полностью невидим при просмотре контента.'
-        },
-        {
-          id: 'mod-camera', category: 'camera', name: 'Оптический блок 200 МП + Перископ 10×',
-          score: 98, scoreLabel: 'Оптический динамический диапазон', barPercent: 98, finishId: 'titanium-black', explodeTarget: 0.15, cameraPreset: 'rear',
-          specs: [{ label: 'Основной сенсор', value: '200 МП · 1"' }, { label: 'Диафрагма', value: 'f/1.4 – f/4.0' }, { label: 'Оптический зум', value: '0.5× – 10×' }, { label: 'Видео', value: '8K 60 fps Log' }],
-          summary: 'Трёхслойная стабилизация со сдвигом матрицы, сапфировые линзы с многослойным антибликовым просветлением и аппаратный профиль Apple Log 2.'
-        },
-        {
-          id: 'mod-exploded', category: 'all', name: 'Полный 3D-разбор архитектуры A20 Pro',
-          score: 100, scoreLabel: 'Плотность интеграции компонентов', barPercent: 100, finishId: 'titanium-acid', explodeTarget: 0.92, cameraPreset: 'exploded',
-          specs: [{ label: 'Техпроцесс', value: '2 нм GAA' }, { label: 'Оперативная память', value: '16 ГБ LPDDR5X' }, { label: 'Охлаждение', value: 'Vapor + Графен' }, { label: 'Аккумулятор', value: '5200 мАч Si-C' }],
-          summary: 'Послойная конструкция демонстрирует многоуровневую материнскую плату, медную испарительную камеру, 1-дюймовый блок сенсоров и кремний-углеродную батарею.'
-        },
-        {
-          id: 'mod-controls', category: 'chassis', name: 'Кнопка Camera Control 2 и USB-C 4',
-          score: 96, scoreLabel: 'Отклик сенсорных интерфейсов', barPercent: 96, finishId: 'titanium-desert', explodeTarget: 0.08, cameraPreset: 'edge',
-          specs: [{ label: 'Сенсор грани', value: 'Пьезо-тактильный' }, { label: 'Пропускная способ.', value: '40 Гбит/с' }, { label: 'Мощность зарядки', value: '45 Вт / 30 Вт' }, { label: 'Тактильный привод', value: 'Taptic HD' }],
-          summary: 'Ёмкостно-силовая клавиша Camera Control 2 распознаёт полунажатие для фиксации автофокуса, а скольжение пальцем плавно управляет диафрагмой и зумом.'
-        }
+        { id: 'mod-chassis', category: 'chassis', name: 'Титановый корпус и Under-Display OLED', score: 99, scoreLabel: 'Индекс прочности и эргономики', barPercent: 99, finishId: 'titanium-natural', explodeTarget: 0, cameraPreset: 'hero', specs: [{ label: 'Толщина корпуса', value: '7.65 мм' }, { label: 'Рамка экрана', value: '0.95 мм' }, { label: 'Пиковая яркость', value: '3200 нит' }, { label: 'Класс защиты', value: 'IP69K' }], summary: 'Рама из титана Grade 5 соединена с задним матовым стеклом методом диффузионной сварки. Подэкранный модуль Face ID полностью невидим при просмотре контента.' },
+        { id: 'mod-camera', category: 'camera', name: 'Оптический блок 200 МП + Перископ 10×', score: 98, scoreLabel: 'Оптический динамический диапазон', barPercent: 98, finishId: 'titanium-black', explodeTarget: 0.15, cameraPreset: 'rear', specs: [{ label: 'Основной сенсор', value: '200 МП · 1"' }, { label: 'Диафрагма', value: 'f/1.4 – f/4.0' }, { label: 'Оптический зум', value: '0.5× – 10×' }, { label: 'Видео', value: '8K 60 fps Log' }], summary: 'Трёхслойная стабилизация со сдвигом матрицы, сапфировые линзы с многослойным антибликовым просветлением и аппаратный профиль Apple Log 2.' },
+        { id: 'mod-exploded', category: 'all', name: 'Полный 3D-разбор архитектуры A20 Pro', score: 100, scoreLabel: 'Плотность интеграции компонентов', barPercent: 100, finishId: 'titanium-acid', explodeTarget: 0.92, cameraPreset: 'exploded', specs: [{ label: 'Техпроцесс', value: '2 нм GAA' }, { label: 'Оперативная память', value: '16 ГБ LPDDR5X' }, { label: 'Охлаждение', value: 'Vapor + Графен' }, { label: 'Аккумулятор', value: '5200 мАч Si-C' }], summary: 'Послойная конструкция демонстрирует многоуровневую материнскую плату, медную испарительную камеру, 1-дюймовый блок сенсоров и кремний-углеродную батарею.' },
+        { id: 'mod-controls', category: 'chassis', name: 'Кнопка Camera Control 2 и USB-C 4', score: 96, scoreLabel: 'Отклик сенсорных интерфейсов', barPercent: 96, finishId: 'titanium-desert', explodeTarget: 0.08, cameraPreset: 'edge', specs: [{ label: 'Сенсор грани', value: 'Пьезо-тактильный' }, { label: 'Пропускная способ.', value: '40 Гбит/с' }, { label: 'Мощность зарядки', value: '45 Вт / 30 Вт' }, { label: 'Тактильный привод', value: 'Taptic HD' }], summary: 'Ёмкостно-силовая клавиша Camera Control 2 распознаёт полунажатие для фиксации автофокуса, а скольжение пальцем плавно управляет диафрагмой и зумом.' }
       ];
 
       const SPEC_CATEGORIES = [
-        {
-          id: 'display', title: 'Дисплей и фронтальные сенсоры', leadMetric: '1–144 Гц LTPO4 · 3200 нит',
-          rows: [
-            { parameter: 'Диагональ и тип панели', pro: '6.3" Super Retina XDR Tandem OLED', proMax: '6.9" Super Retina XDR Tandem OLED' },
-            { parameter: 'Разрешение и плотность', pro: '2622 × 1206 пикс. (460 ppi)', proMax: '2868 × 1320 пикс. (460 ppi)' },
-            { parameter: 'Частота обновления', pro: 'Адаптивная ProMotion 1–144 Гц', proMax: 'Адаптивная ProMotion 1–144 Гц' },
-            { parameter: 'Пиковая яркость (HDR / Улица)', pro: '2600 нит HDR / 3200 нит пик', proMax: '2600 нит HDR / 3200 нит пик' },
-            { parameter: 'Биометрия Face ID', pro: 'Подэкранный ИК-проектор + 24 МП камера', proMax: 'Подэкранный ИК-проектор + 24 МП камера' },
-            { parameter: 'Защитное стекло', pro: 'Ceramic Shield 2 с антибликовым слоем', proMax: 'Ceramic Shield 2 с антибликовым слоем' }
-          ]
-        },
-        {
-          id: 'chip', title: 'Процессор, память и охлаждение', leadMetric: 'Apple A20 Pro (2 нм) · 16 ГБ RAM',
-          rows: [
-            { parameter: 'Система на кристалле (SoC)', pro: 'Apple A20 Pro, техпроцесс 2 нм GAA', proMax: 'Apple A20 Pro, техпроцесс 2 нм GAA' },
-            { parameter: 'Центральный процессор (CPU)', pro: '8 ядер (2 × 4.6 ГГц + 6 эффективных)', proMax: '8 ядер (2 × 4.6 ГГц + 6 эффективных)' },
-            { parameter: 'Графический процессор (GPU)', pro: '6 ядер с аппаратной трассировкой лучей 3.0', proMax: '6 ядер с аппаратной трассировкой лучей 3.0' },
-            { parameter: 'Нейронный ускоритель', pro: '32-ядерный Neural Engine (45 TOPS)', proMax: '32-ядерный Neural Engine (45 TOPS)' },
-            { parameter: 'Оперативная память', pro: '16 ГБ LPDDR5X (85 ГБ/с)', proMax: '16 ГБ LPDDR5X (85 ГБ/с)' },
-            { parameter: 'Система охлаждения', pro: 'Медная испарительная камера + графен', proMax: 'Расширенная испарительная камера + графен' }
-          ]
-        },
-        {
-          id: 'camera', title: 'Система камер Pro и видеосъёмка', leadMetric: '200 МП + 48 МП + 48 МП · 10× зум',
-          rows: [
-            { parameter: 'Основная камера Fusion', pro: '200 МП, 1" сенсор, f/1.4–f/4.0, OIS сдвиг', proMax: '200 МП, 1" сенсор, f/1.4–f/4.0, OIS сдвиг' },
-            { parameter: 'Телеобъектив перископ', pro: '48 МП, 5×–10× оптический зум (120–240 мм)', proMax: '48 МП, 5×–10× оптический зум (120–240 мм)' },
-            { parameter: 'Сверхширокоугольная камера', pro: '48 МП, f/1.8, 120°, макро от 1.5 см', proMax: '48 МП, f/1.8, 120°, макро от 1.5 см' },
-            { parameter: 'Запись видео', pro: '8K до 60 fps, 4K до 120 fps Dolby Vision', proMax: '8K до 60 fps, 4K до 120 fps Dolby Vision' },
-            { parameter: 'Профессиональные форматы', pro: 'ProRAW 200 МП, ProRes 8K на SSD, Apple Log 2', proMax: 'ProRAW 200 МП, ProRes 8K на SSD, Apple Log 2' },
-            { parameter: 'Фронтальная камера', pro: '24 МП, автофокус, 4K 60 fps HDR', proMax: '24 МП, автофокус, 4K 60 fps HDR' }
-          ]
-        },
-        {
-          id: 'power', title: 'Автономность, корпус и интерфейсы', leadMetric: 'До 5200 мАч · 45 Вт · USB-C 4',
-          rows: [
-            { parameter: 'Аккумулятор (Si-C)', pro: '4450 мАч (до 32 ч видео)', proMax: '5200 мАч (до 39 ч видео)' },
-            { parameter: 'Проводная и MagSafe зарядка', pro: '45 Вт USB-C (50% за 17 мин) · 30 Вт Qi2.2', proMax: '45 Вт USB-C (50% за 18 мин) · 30 Вт Qi2.2' },
-            { parameter: 'Габариты и масса', pro: '149.2 × 71.1 × 7.65 мм · 194 г', proMax: '162.8 × 77.2 × 7.85 мм · 224 г' },
-            { parameter: 'Материалы корпуса', pro: 'Титан Grade 5 + матовое стекло', proMax: 'Титан Grade 5 + матовое стекло' },
-            { parameter: 'Влагозащита', pro: 'IP69K (до 6 м / струи давления)', proMax: 'IP69K (до 6 м / струи давления)' },
-            { parameter: 'Связь и разъём', pro: 'Apple C2 5G, Wi-Fi 7, BT 6.0, USB-C 4 (40 Гбит/с)', proMax: 'Apple C2 5G, Wi-Fi 7, BT 6.0, USB-C 4 (40 Гбит/с)' }
-          ]
-        }
+        { id: 'display', title: 'Дисплей и фронтальные сенсоры', leadMetric: '1–144 Гц LTPO4 · 3200 нит', rows: [{ parameter: 'Диагональ и тип панели', pro: '6.3" Super Retina XDR Tandem OLED', proMax: '6.9" Super Retina XDR Tandem OLED' }, { parameter: 'Разрешение и плотность', pro: '2622 × 1206 пикс. (460 ppi)', proMax: '2868 × 1320 пикс. (460 ppi)' }, { parameter: 'Частота обновления', pro: 'Адаптивная ProMotion 1–144 Гц', proMax: 'Адаптивная ProMotion 1–144 Гц' }, { parameter: 'Пиковая яркость (HDR / Улица)', pro: '2600 нит HDR / 3200 нит пик', proMax: '2600 нит HDR / 3200 нит пик' }, { parameter: 'Биометрия Face ID', pro: 'Подэкранный ИК-проектор + 24 МП камера', proMax: 'Подэкранный ИК-проектор + 24 МП камера' }, { parameter: 'Защитное стекло', pro: 'Ceramic Shield 2 с антибликовым слоем', proMax: 'Ceramic Shield 2 с антибликовым слоем' }] },
+        { id: 'chip', title: 'Процессор, память и охлаждение', leadMetric: 'Apple A20 Pro (2 нм) · 16 ГБ RAM', rows: [{ parameter: 'Система на кристалле (SoC)', pro: 'Apple A20 Pro, техпроцесс 2 нм GAA', proMax: 'Apple A20 Pro, техпроцесс 2 нм GAA' }, { parameter: 'Центральный процессор (CPU)', pro: '8 ядер (2 × 4.6 ГГц + 6 эффективных)', proMax: '8 ядер (2 × 4.6 ГГц + 6 эффективных)' }, { parameter: 'Графический процессор (GPU)', pro: '6 ядер с аппаратной трассировкой лучей 3.0', proMax: '6 ядер с аппаратной трассировкой лучей 3.0' }, { parameter: 'Нейронный ускоритель', pro: '32-ядерный Neural Engine (45 TOPS)', proMax: '32-ядерный Neural Engine (45 TOPS)' }, { parameter: 'Оперативная память', pro: '16 ГБ LPDDR5X (85 ГБ/с)', proMax: '16 ГБ LPDDR5X (85 ГБ/с)' }, { parameter: 'Система охлаждения', pro: 'Медная испарительная камера + графен', proMax: 'Расширенная испарительная камера + графен' }] },
+        { id: 'camera', title: 'Система камер Pro и видеосъёмка', leadMetric: '200 МП + 48 МП + 48 МП · 10× зум', rows: [{ parameter: 'Основная камера Fusion', pro: '200 МП, 1" сенсор, f/1.4–f/4.0, OIS сдвиг', proMax: '200 МП, 1" сенсор, f/1.4–f/4.0, OIS сдвиг' }, { parameter: 'Телеобъектив перископ', pro: '48 МП, 5×–10× оптический зум (120–240 мм)', proMax: '48 МП, 5×–10× оптический зум (120–240 мм)' }, { parameter: 'Сверхширокоугольная камера', pro: '48 МП, f/1.8, 120°, макро от 1.5 см', proMax: '48 МП, f/1.8, 120°, макро от 1.5 см' }, { parameter: 'Запись видео', pro: '8K до 60 fps, 4K до 120 fps Dolby Vision', proMax: '8K до 60 fps, 4K до 120 fps Dolby Vision' }, { parameter: 'Профессиональные форматы', pro: 'ProRAW 200 МП, ProRes 8K на SSD, Apple Log 2', proMax: 'ProRAW 200 МП, ProRes 8K на SSD, Apple Log 2' }, { parameter: 'Фронтальная камера', pro: '24 МП, автофокус, 4K 60 fps HDR', proMax: '24 МП, автофокус, 4K 60 fps HDR' }] },
+        { id: 'power', title: 'Автономность, корпус и интерфейсы', leadMetric: 'До 5200 мАч · 45 Вт · USB-C 4', rows: [{ parameter: 'Аккумулятор (Si-C)', pro: '4450 мАч (до 32 ч видео)', proMax: '5200 мАч (до 39 ч видео)' }, { parameter: 'Проводная и MagSafe зарядка', pro: '45 Вт USB-C (50% за 17 мин) · 30 Вт Qi2.2', proMax: '45 Вт USB-C (50% за 18 мин) · 30 Вт Qi2.2' }, { parameter: 'Габариты и масса', pro: '149.2 × 71.1 × 7.65 мм · 194 г', proMax: '162.8 × 77.2 × 7.85 мм · 224 г' }, { parameter: 'Материалы корпуса', pro: 'Титан Grade 5 + матовое стекло', proMax: 'Титан Grade 5 + матовое стекло' }, { parameter: 'Влагозащита', pro: 'IP69K (до 6 м / струи давления)', proMax: 'IP69K (до 6 м / струи давления)' }, { parameter: 'Связь и разъём', pro: 'Apple C2 5G, Wi-Fi 7, BT 6.0, USB-C 4 (40 Гбит/с)', proMax: 'Apple C2 5G, Wi-Fi 7, BT 6.0, USB-C 4 (40 Гбит/с)' }] }
       ];
 
       const STORAGE_PLANS = [
-        {
-          id: 'standard', tierLabel: 'Базовая версия Pro', storage: '256 ГБ / 512 ГБ', pricePro: 124990, priceProMax: 144990, featured: false,
-          description: 'Сбалансированная конфигурация на каждый день с полной мощностью A20 Pro и камерой 200 МП.',
-          features: ['Дисплей Tandem OLED ProMotion 1–144 Гц', 'Чип Apple A20 Pro (2 нм) и 16 ГБ RAM', 'Тройная камера 200 + 48 + 48 МП с 10× зумом', 'Корпус из титана Grade 5 с защитой IP69K', 'Быстрая зарядка 45 Вт и MagSafe 30 Вт']
-        },
-        {
-          id: 'pro', tierLabel: 'Выбор большинства', storage: '1 ТБ NVMe', pricePro: 154990, priceProMax: 174990, featured: true,
-          description: 'Оптимальный запас высокоскоростной памяти для съёмки в 4K/8K ProRes, ProRAW 200 МП и игр.',
-          features: ['Высокоскоростной накопитель PCIe NVMe 1 ТБ', 'Прямая внутренняя запись Apple Log 2 до 4K 120 fps', 'Полный пакет локальных ИИ-функций без ограничений', 'Приоритетная выдача в день старта продаж', 'Официальная расширенная гарантия 24 месяца']
-        },
-        {
-          id: 'studio', tierLabel: 'Кинопроизводство', storage: '2 ТБ Studio', pricePro: 189990, priceProMax: 209990, featured: false,
-          description: 'Максимальная конфигурация для мобильных режиссёров, фотографов и работы с тяжёлыми проектами.',
-          features: ['Массивный накопитель 2 ТБ для 8K ProRes RAW', 'Порт USB-C 4 40 Гбит/с для прямого экспорта на RAID', 'Лимитированный титановый чехол Hyper Lime в комплекте', 'Премиальная замена экрана и аккумулятора на 2 года', 'Персональная настройка и перенос данных в шоуруме']
-        }
+        { id: 'standard', tierLabel: 'Базовая версия Pro', storage: '256 ГБ / 512 ГБ', pricePro: 124990, priceProMax: 144990, featured: false, description: 'Сбалансированная конфигурация на каждый день с полной мощностью A20 Pro и камерой 200 МП.', features: ['Дисплей Tandem OLED ProMotion 1–144 Гц', 'Чип Apple A20 Pro (2 нм) и 16 ГБ RAM', 'Тройная камера 200 + 48 + 48 МП с 10× зумом', 'Корпус из титана Grade 5 с защитой IP69K', 'Быстрая зарядка 45 Вт и MagSafe 30 Вт'] },
+        { id: 'pro', tierLabel: 'Выбор большинства', storage: '1 ТБ NVMe', pricePro: 154990, priceProMax: 174990, featured: true, description: 'Оптимальный запас высокоскоростной памяти для съёмки в 4K/8K ProRes, ProRAW 200 МП и игр.', features: ['Высокоскоростной накопитель PCIe NVMe 1 ТБ', 'Прямая внутренняя запись Apple Log 2 до 4K 120 fps', 'Полный пакет локальных ИИ-функций без ограничений', 'Приоритетная выдача в день старта продаж', 'Официальная расширенная гарантия 24 месяца'] },
+        { id: 'studio', tierLabel: 'Кинопроизводство', storage: '2 ТБ Studio', pricePro: 189990, priceProMax: 209990, featured: false, description: 'Максимальная конфигурация для мобильных режиссёров, фотографов и работы с тяжёлыми проектами.', features: ['Массивный накопитель 2 ТБ для 8K ProRes RAW', 'Порт USB-C 4 40 Гбит/с для прямого экспорта на RAID', 'Лимитированный титановый чехол Hyper Lime в комплекте', 'Премиальная замена экрана и аккумулятора на 2 года', 'Персональная настройка и перенос данных в шоуруме'] }
       ];
 
-      /* ---------------- APP STATE ---------------- */
       const state = {
         finishId: 'titanium-natural',
         isProMax: false,
@@ -450,7 +328,6 @@
       const isSoftwareGl = detectSoftwareGl();
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      /* ---------------- 3D PARTICLE VORTEX ---------------- */
       (function initParticles() {
         const container = document.getElementById('particle-bg');
         if (!container) return;
@@ -472,22 +349,14 @@
         const speeds = new Float32Array(count);
         const radii = new Float32Array(count);
         const angles = new Float32Array(count);
-        const cLime = new THREE.Color('#D4FF2A');
-        const cGold = new THREE.Color('#E8F582');
-        const cMuted = new THREE.Color('#6F8230');
-        const tmp = new THREE.Color();
+        const cLime = new THREE.Color('#D4FF2A'), cGold = new THREE.Color('#E8F582'), cMuted = new THREE.Color('#6F8230'), tmp = new THREE.Color();
 
         for (let i = 0; i < count; i++) {
-          const i3 = i * 3;
-          const isVortex = i < 240;
+          const i3 = i * 3, isVortex = i < 240;
           const r = isVortex ? 2.2 + Math.random() * 6.5 : 4 + Math.random() * 11;
           const a = Math.random() * Math.PI * 2;
-          radii[i] = r;
-          angles[i] = a;
-          speeds[i] = (0.08 + Math.random() * 0.22) * (isVortex ? 1 : 0.45);
-          positions[i3] = Math.cos(a) * r;
-          positions[i3 + 1] = (Math.random() - 0.5) * 14;
-          positions[i3 + 2] = Math.sin(a) * r * 0.55 - 2;
+          radii[i] = r; angles[i] = a; speeds[i] = (0.08 + Math.random() * 0.22) * (isVortex ? 1 : 0.45);
+          positions[i3] = Math.cos(a) * r; positions[i3 + 1] = (Math.random() - 0.5) * 14; positions[i3 + 2] = Math.sin(a) * r * 0.55 - 2;
           const m = Math.random();
           if (m < 0.45) tmp.copy(cLime); else if (m < 0.8) tmp.copy(cGold); else tmp.copy(cMuted);
           colors[i3] = tmp.r; colors[i3 + 1] = tmp.g; colors[i3 + 2] = tmp.b;
@@ -497,17 +366,12 @@
         geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
         geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
-        const texCanvas = document.createElement('canvas');
-        texCanvas.width = 64; texCanvas.height = 64;
+        const texCanvas = document.createElement('canvas'); texCanvas.width = 64; texCanvas.height = 64;
         const tCtx = texCanvas.getContext('2d');
         const g = tCtx.createRadialGradient(32, 32, 0, 32, 32, 32);
-        g.addColorStop(0, 'rgba(255,255,255,1)');
-        g.addColorStop(0.28, 'rgba(212,255,42,0.85)');
-        g.addColorStop(0.65, 'rgba(180,220,40,0.22)');
-        g.addColorStop(1, 'rgba(0,0,0,0)');
+        g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.28, 'rgba(212,255,42,0.85)'); g.addColorStop(0.65, 'rgba(180,220,40,0.22)'); g.addColorStop(1, 'rgba(0,0,0,0)');
         tCtx.fillStyle = g; tCtx.fillRect(0, 0, 64, 64);
-        const tex = new THREE.CanvasTexture(texCanvas);
-        tex.colorSpace = THREE.SRGBColorSpace;
+        const tex = new THREE.CanvasTexture(texCanvas); tex.colorSpace = THREE.SRGBColorSpace;
 
         const mat = new THREE.PointsMaterial({ size: 0.24, map: tex, vertexColors: true, transparent: true, opacity: 0.72, depthWrite: false, blending: THREE.AdditiveBlending });
         const points = new THREE.Points(geo, mat);
@@ -520,33 +384,27 @@
 
         const clock = new THREE.Clock();
         function tick() {
-          const dt = Math.min(clock.getDelta(), 0.05);
-          const el = clock.getElapsedTime();
-          cx = THREE.MathUtils.damp(cx, tx, 3.5, dt);
-          cy = THREE.MathUtils.damp(cy, ty, 3.5, dt);
+          const dt = Math.min(clock.getDelta(), 0.05), el = clock.getElapsedTime();
+          cx = THREE.MathUtils.damp(cx, tx, 3.5, dt); cy = THREE.MathUtils.damp(cy, ty, 3.5, dt);
           if (!prefersReduced) {
             const arr = geo.attributes.position.array;
             for (let i = 0; i < count; i++) {
-              const i3 = i * 3;
-              angles[i] += dt * speeds[i] * 0.65;
-              arr[i3] = Math.cos(angles[i]) * radii[i];
-              arr[i3 + 1] += Math.sin(el * 0.4 + i) * dt * 0.14;
-              arr[i3 + 2] = Math.sin(angles[i]) * radii[i] * 0.55 - 2;
+              const i3 = i * 3; angles[i] += dt * speeds[i] * 0.65;
+              arr[i3] = Math.cos(angles[i]) * radii[i]; arr[i3 + 1] += Math.sin(el * 0.4 + i) * dt * 0.14; arr[i3 + 2] = Math.sin(angles[i]) * radii[i] * 0.55 - 2;
             }
             geo.attributes.position.needsUpdate = true;
           }
-          points.rotation.y = cx * 0.18 + scrollP * 1.15;
-          points.rotation.x = cy * 0.12 + scrollP * 0.35;
+          points.rotation.y = cx * 0.18 + scrollP * 1.15; points.rotation.x = cy * 0.12 + scrollP * 0.35;
           renderer.render(scene, camera);
           if (!prefersReduced) setTimeout(() => requestAnimationFrame(tick), isSoftwareGl ? 80 : 0);
         }
         tick();
       })();
 
-      /* ---------------- 11-PART 3D IPHONE BUILDER ---------------- */
+      /* -------- UPGRADED 3D IPHONE 18 PRO BUILDER -------- */
       function roundedShape(w, h, r) {
-        const s = new THREE.Shape();
-        const x = -w / 2, y = -h / 2;
+        const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+        r = Math.min(r, w / 2, h / 2);
         s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
         s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
         s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
@@ -557,8 +415,7 @@
       function frameShape(ow, oh, or, t) {
         const outer = roundedShape(ow, oh, or);
         const iw = ow - t * 2, ih = oh - t * 2, ir = Math.max(0.02, or - t);
-        const hole = new THREE.Path();
-        const x = -iw / 2, y = -ih / 2;
+        const hole = new THREE.Path(), x = -iw / 2, y = -ih / 2;
         hole.moveTo(x + ir, y); hole.lineTo(x + iw - ir, y); hole.quadraticCurveTo(x + iw, y, x + iw, y + ir);
         hole.lineTo(x + iw, y + ih - ir); hole.quadraticCurveTo(x + iw, y + ih, x + iw - ir, y + ih);
         hole.lineTo(x + ir, y + ih); hole.quadraticCurveTo(x, y + ih, x, y + ih - ir);
@@ -567,117 +424,256 @@
         return outer;
       }
 
-      function createScreenTex(aniso, label) {
-        const c = document.createElement('canvas');
-        c.width = 768; c.height = 1600;
+      function createLShapedBatteryShape() {
+        const s = new THREE.Shape();
+        s.moveTo(-0.56, -1.28); s.lineTo(0.56, -1.28); s.lineTo(0.56, 0.22);
+        s.lineTo(-0.08, 0.22); s.lineTo(-0.08, 1.14); s.lineTo(-0.56, 1.14);
+        s.closePath(); return s;
+      }
+
+      function createBrushedMetalTex() {
+        const c = document.createElement('canvas'); c.width = 256; c.height = 256;
         const ctx = c.getContext('2d');
-        const bg = ctx.createLinearGradient(0, 0, 768, 1600);
-        bg.addColorStop(0, '#070807'); bg.addColorStop(0.5, '#131A0C'); bg.addColorStop(1, '#080908');
-        ctx.fillStyle = bg; ctx.fillRect(0, 0, 768, 1600);
-        const rg = ctx.createRadialGradient(384, 680, 40, 384, 680, 480);
-        rg.addColorStop(0, 'rgba(212,255,42,0.42)'); rg.addColorStop(0.5, 'rgba(130,175,32,0.14)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = rg; ctx.fillRect(0, 0, 768, 1600);
-        ctx.strokeStyle = 'rgba(212,255,42,0.28)'; ctx.lineWidth = 3;
-        for (let r = 140; r <= 340; r += 65) { ctx.beginPath(); ctx.arc(384, 720, r, 0, Math.PI * 2); ctx.stroke(); }
-        ctx.fillStyle = '#F7F8F5'; ctx.font = '800 132px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('09:41', 384, 315);
-        ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.strokeStyle = 'rgba(212,255,42,0.35)'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.roundRect(96, 1080, 576, 150, 32); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#D4FF2A'; ctx.font = '700 24px monospace'; ctx.textAlign = 'left'; ctx.fillText(label.toUpperCase(), 132, 1138);
-        ctx.fillStyle = '#E5E7EB'; ctx.font = '500 22px sans-serif'; ctx.fillText('A20 Pro 2 нм · ProMotion 144 Гц · 200 МП', 132, 1184);
-        const tex = new THREE.CanvasTexture(c);
-        tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = aniso;
-        return tex;
+        ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, 256, 256);
+        for (let x = 0; x < 256; x++) {
+          const v = 110 + Math.floor(Math.random() * 44);
+          ctx.fillStyle = `rgb(${v},${v},${v})`; ctx.fillRect(x, 0, 1, 256);
+        }
+        const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 2); return t;
+      }
+
+      function createFrostedBumpTex() {
+        const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+        const ctx = c.getContext('2d'); const img = ctx.createImageData(256, 256);
+        for (let i = 0; i < img.data.length; i += 4) { const n = 120 + Math.floor(Math.random() * 24); img.data[i] = n; img.data[i+1] = n; img.data[i+2] = n; img.data[i+3] = 255; }
+        ctx.putImageData(img, 0, 0);
+        const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 6); return t;
+      }
+
+      function createFlashTex() {
+        const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+        const ctx = c.getContext('2d');
+        const g = ctx.createRadialGradient(64, 64, 4, 64, 64, 62);
+        g.addColorStop(0, '#FFFDF2'); g.addColorStop(0.55, '#F5DFA6'); g.addColorStop(1, '#CBB078');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, 128, 128);
+        ctx.strokeStyle = 'rgba(130,100,45,0.35)'; ctx.lineWidth = 2;
+        for (let r = 14; r < 58; r += 9) { ctx.beginPath(); ctx.arc(64, 64, r, 0, Math.PI * 2); ctx.stroke(); }
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+      }
+
+      function createScreenTex(aniso, label) {
+        const c = document.createElement('canvas'); c.width = 1024; c.height = 2120;
+        const ctx = c.getContext('2d');
+        const bg = ctx.createLinearGradient(0, 0, 1024, 2120);
+        bg.addColorStop(0, '#050605'); bg.addColorStop(0.35, '#0F150A'); bg.addColorStop(0.65, '#1B280D'); bg.addColorStop(1, '#060706');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, 1024, 2120);
+        const rad1 = ctx.createRadialGradient(512, 920, 60, 512, 920, 620);
+        rad1.addColorStop(0, 'rgba(212,255,42,0.48)'); rad1.addColorStop(0.45, 'rgba(128,182,34,0.18)'); rad1.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = rad1; ctx.fillRect(0, 0, 1024, 2120);
+        for (let i = 0; i < 6; i++) {
+          ctx.strokeStyle = i % 2 === 0 ? 'rgba(212,255,42,0.24)' : 'rgba(255,255,255,0.1)';
+          ctx.lineWidth = i === 0 ? 4 : 2; ctx.beginPath();
+          const y = 820 + i * 75; ctx.moveTo(0, y); ctx.bezierCurveTo(320, y - 180, 680, y + 190, 1024, y - 60); ctx.stroke();
+        }
+        ctx.strokeStyle = 'rgba(212,255,42,0.2)'; ctx.lineWidth = 2.5;
+        for (let r = 170; r <= 420; r += 80) { ctx.beginPath(); ctx.arc(512, 960, r, 0, Math.PI * 2); ctx.stroke(); }
+        ctx.fillStyle = 'rgba(245,246,243,0.88)'; ctx.font = '700 26px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('5G', 82, 74);
+        for (let b = 0; b < 4; b++) ctx.fillRect(822 + b * 11, 70 - b * 4, 7, 8 + b * 4);
+        ctx.strokeStyle = 'rgba(245,246,243,0.85)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(884, 54, 56, 26, 7); ctx.stroke();
+        ctx.fillStyle = '#D4FF2A'; ctx.beginPath(); ctx.roundRect(889, 59, 44, 16, 4); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.72)'; ctx.font = '600 30px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('ПЯТНИЦА, 11 ДЕКАБРЯ', 512, 225);
+        ctx.fillStyle = '#F7F8F5'; ctx.font = '800 176px sans-serif'; ctx.fillText('09:41', 512, 398);
+        ctx.fillStyle = 'rgba(14,17,14,0.65)'; ctx.strokeStyle = 'rgba(212,255,42,0.42)'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.roundRect(110, 1420, 804, 196, 42); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#D4FF2A'; ctx.font = '700 30px monospace'; ctx.textAlign = 'left'; ctx.fillText(label.toUpperCase(), 160, 1495);
+        ctx.fillStyle = '#E5E7EB'; ctx.font = '500 26px sans-serif'; ctx.fillText('A20 Pro · 2 нм GAA · ProMotion 144 Гц', 160, 1546);
+        ctx.fillStyle = 'rgba(212,255,42,0.25)'; ctx.beginPath(); ctx.roundRect(160, 1572, 704, 10, 5); ctx.fill();
+        ctx.fillStyle = '#D4FF2A'; ctx.beginPath(); ctx.roundRect(160, 1572, 590, 10, 5); ctx.fill();
+        [136, 888].forEach((cx) => { ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.strokeStyle = 'rgba(255,255,255,0.2)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, 1935, 52, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); });
+        ctx.fillStyle = 'rgba(255,255,255,0.78)'; ctx.beginPath(); ctx.roundRect(352, 2052, 320, 12, 6); ctx.fill();
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; return t;
       }
 
       function createLogicTex(aniso) {
         const c = document.createElement('canvas'); c.width = 512; c.height = 1024;
         const ctx = c.getContext('2d');
-        ctx.fillStyle = '#111512'; ctx.fillRect(0, 0, 512, 1024);
-        ctx.strokeStyle = 'rgba(212,255,42,0.25)'; ctx.lineWidth = 2;
-        for (let y = 40; y < 980; y += 26) { ctx.beginPath(); ctx.moveTo(40, y); ctx.lineTo(220, y); ctx.lineTo(250, y + 14); ctx.lineTo(470, y + 14); ctx.stroke(); }
-        ctx.fillStyle = '#1E2220'; ctx.strokeStyle = '#D4FF2A'; ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.roundRect(126, 240, 260, 260, 20); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#D4FF2A'; ctx.font = '700 32px monospace'; ctx.textAlign = 'center'; ctx.fillText('A20 PRO', 256, 360);
-        ctx.fillStyle = '#8E5E42'; ctx.beginPath(); ctx.roundRect(96, 560, 320, 330, 18); ctx.fill();
-        ctx.fillStyle = '#F3E5D8'; ctx.font = '700 22px monospace'; ctx.fillText('GRAPHENE VAPOR', 256, 730);
-        const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = aniso; return tex;
+        ctx.fillStyle = '#0E120F'; ctx.fillRect(0, 0, 512, 1024);
+        ctx.strokeStyle = 'rgba(212,255,42,0.28)'; ctx.lineWidth = 2;
+        for (let y = 32; y < 990; y += 22) { ctx.beginPath(); ctx.moveTo(28, y); ctx.lineTo(190, y); ctx.lineTo(225, y + 12); ctx.lineTo(484, y + 12); ctx.stroke(); }
+        ctx.fillStyle = '#D4AF37';
+        for (let y = 60; y < 960; y += 64) { ctx.beginPath(); ctx.arc(38, y, 5, 0, Math.PI * 2); ctx.arc(474, y, 5, 0, Math.PI * 2); ctx.fill(); }
+        ctx.fillStyle = '#181C19'; ctx.strokeStyle = '#D4FF2A'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.roundRect(126, 220, 260, 260, 20); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#D4FF2A'; ctx.font = '700 34px monospace'; ctx.textAlign = 'center'; ctx.fillText('A20 PRO', 256, 345);
+        ctx.fillStyle = '#B8BDB5'; ctx.font = '600 20px monospace'; ctx.fillText('2nm GAA · 16GB', 256, 390);
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; return t;
       }
 
       function createBatteryTex(aniso) {
         const c = document.createElement('canvas'); c.width = 512; c.height = 1024;
         const ctx = c.getContext('2d');
-        ctx.fillStyle = '#191B1A'; ctx.fillRect(0, 0, 512, 1024);
-        ctx.strokeStyle = '#C98A4B'; ctx.lineWidth = 28; ctx.beginPath(); ctx.arc(256, 512, 150, 0, Math.PI * 2); ctx.stroke();
-        ctx.fillStyle = '#F4F4F0'; ctx.font = '700 30px monospace'; ctx.textAlign = 'center'; ctx.fillText('5200 mAh', 256, 500);
-        ctx.fillStyle = '#D4FF2A'; ctx.font = '600 18px monospace'; ctx.fillText('Si-C HIGH DENSITY', 256, 538);
-        const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = aniso; return tex;
+        ctx.fillStyle = '#171918'; ctx.fillRect(0, 0, 512, 1024);
+        ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 3; ctx.strokeRect(20, 20, 472, 984);
+        ctx.fillStyle = '#E5E7EB'; ctx.font = '700 26px monospace'; ctx.textAlign = 'center'; ctx.fillText('5200 mAh · 19.8 Wh', 256, 610);
+        ctx.fillStyle = '#D4FF2A'; ctx.font = '600 18px monospace'; ctx.fillText('SILICON-CARBON CELL', 256, 650);
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; return t;
+      }
+
+      function createSteppedRingGeo(outerR, innerR, height) {
+        const pts = [
+          new THREE.Vector2(innerR, -height / 2), new THREE.Vector2(outerR, -height / 2),
+          new THREE.Vector2(outerR, height * 0.25), new THREE.Vector2(outerR - 0.014, height / 2),
+          new THREE.Vector2(innerR + 0.016, height / 2), new THREE.Vector2(innerR + 0.016, height * 0.15),
+          new THREE.Vector2(innerR + 0.008, height * 0.15), new THREE.Vector2(innerR + 0.008, -height * 0.1),
+          new THREE.Vector2(innerR, -height * 0.1), new THREE.Vector2(innerR, -height / 2)
+        ];
+        const geo = new THREE.LatheGeometry(pts, 48); geo.rotateX(Math.PI / 2); return geo;
       }
 
       function buildIphoneModel(finish, aniso, label) {
         const root = new THREE.Group();
-        const phoneW = 1.48, phoneH = 3.06, cornerR = 0.24, depth = 0.165;
+        const phoneW = 1.48, phoneH = 3.06, cornerR = 0.245, depth = 0.168;
+        const brushedMap = createBrushedMetalTex(), frostedBump = createFrostedBumpTex(), flashTex = createFlashTex();
 
-        const titanium = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(finish.frameHex), metalness: 0.92, roughness: 0.24, anisotropy: 0.75, clearcoat: 0.15 });
-        const backGlass = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(finish.backHex), metalness: 0.12, roughness: 0.56, clearcoat: 0.35 });
-        const islandMat = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(finish.backHex).offsetHSL(0, 0, 0.04), metalness: 0.25, roughness: 0.28, clearcoat: 0.75 });
-        const accentRing = new THREE.MeshStandardMaterial({ color: new THREE.Color(finish.accentHex), metalness: 0.88, roughness: 0.22 });
-        const darkMat = new THREE.MeshStandardMaterial({ color: 0x0b0c0d, metalness: 0.7, roughness: 0.35 });
-        const lensMat = new THREE.MeshPhysicalMaterial({ color: 0x101c2c, metalness: 0.1, roughness: 0.04, clearcoat: 1, ior: 1.77 });
+        const titanium = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(finish.frameHex), metalness: 0.94, roughness: 0.24, roughnessMap: brushedMap, bumpMap: brushedMap, bumpScale: 0.003, anisotropy: 0.85, clearcoat: 0.18 });
+        const backGlass = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(finish.backHex), metalness: 0.08, roughness: 0.54, bumpMap: frostedBump, bumpScale: 0.0025, clearcoat: 0.32 });
+        const islandMat = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(finish.backHex).offsetHSL(0, 0, 0.05), metalness: 0.28, roughness: 0.24, clearcoat: 0.82 });
+        const accentRing = new THREE.MeshStandardMaterial({ color: new THREE.Color(finish.accentHex), metalness: 0.9, roughness: 0.2 });
+        const darkMat = new THREE.MeshStandardMaterial({ color: 0x0a0b0c, metalness: 0.72, roughness: 0.34 });
+        const bandMat = new THREE.MeshStandardMaterial({ color: 0x1b1c1e, metalness: 0.15, roughness: 0.68 });
+        const bezelMat = new THREE.MeshPhysicalMaterial({ color: 0x050506, metalness: 0.1, roughness: 0.12, clearcoat: 0.9 });
+        const copperMat = new THREE.MeshPhysicalMaterial({ color: 0xc97b42, metalness: 0.92, roughness: 0.26, anisotropy: 0.65 });
+        const lensMat = new THREE.MeshPhysicalMaterial({ color: 0x091322, metalness: 0.08, roughness: 0.03, clearcoat: 1, iridescence: 0.72, iridescenceIOR: 1.38, ior: 1.77 });
+        const lidarMat = new THREE.MeshPhysicalMaterial({ color: 0x150e24, metalness: 0.12, roughness: 0.06, clearcoat: 1, iridescence: 0.45 });
+        const flashMat = new THREE.MeshStandardMaterial({ map: flashTex, emissive: new THREE.Color('#3b3218'), emissiveIntensity: 0.35, roughness: 0.22 });
 
         const screenTex = createScreenTex(aniso, label);
-        const screenMat = new THREE.MeshStandardMaterial({ map: screenTex, emissive: new THREE.Color('#ffffff'), emissiveMap: screenTex, emissiveIntensity: 0.85, roughness: 0.16 });
-        const coverMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.16, roughness: 0.04, clearcoat: 1, depthWrite: false });
+        const screenMat = new THREE.MeshStandardMaterial({ map: screenTex, emissive: new THREE.Color('#ffffff'), emissiveMap: screenTex, emissiveIntensity: 0.86, roughness: 0.14 });
+        const coverMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.14, roughness: 0.03, clearcoat: 1, depthWrite: false });
         const logicMat = new THREE.MeshStandardMaterial({ map: createLogicTex(aniso), roughness: 0.42, metalness: 0.38 });
-        const batteryMat = new THREE.MeshStandardMaterial({ map: createBatteryTex(aniso), roughness: 0.48, metalness: 0.28 });
+        const batteryMat = new THREE.MeshStandardMaterial({ map: createBatteryTex(aniso), roughness: 0.48, metalness: 0.26 });
 
+        // 1. Titanium Frame + Antenna Bands + Sculpted Buttons + Camera Control 2 + USB-C 4 + Speaker Dots
         const frameGroup = new THREE.Group();
-        const fGeo = new THREE.ExtrudeGeometry(frameShape(phoneW, phoneH, cornerR, 0.055), { depth, bevelEnabled: true, bevelSegments: 4, bevelSize: 0.012, bevelThickness: 0.012 });
-        fGeo.center();
-        frameGroup.add(new THREE.Mesh(fGeo, titanium));
+        const fGeo = new THREE.ExtrudeGeometry(frameShape(phoneW, phoneH, cornerR, 0.056), { depth, bevelEnabled: true, bevelSegments: 6, bevelSize: 0.014, bevelThickness: 0.014, curveSegments: 28 });
+        fGeo.center(); frameGroup.add(new THREE.Mesh(fGeo, titanium));
 
-        const camCtrl = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.28, 0.052), accentRing);
-        camCtrl.position.set(phoneW / 2 + 0.01, -0.42, 0);
-        frameGroup.add(camCtrl);
-
-        const screenGroup = new THREE.Group();
-        screenGroup.add(new THREE.Mesh(new THREE.PlaneGeometry(phoneW - 0.095, phoneH - 0.095), screenMat));
-
-        const coverGroup = new THREE.Group();
-        const coverMesh = new THREE.Mesh(new THREE.ShapeGeometry(roundedShape(phoneW - 0.04, phoneH - 0.04, cornerR - 0.02), 24), coverMat);
-        coverMesh.renderOrder = 5;
-        coverGroup.add(coverMesh);
-
-        const logicGroup = new THREE.Group();
-        logicGroup.add(new THREE.Mesh(new THREE.BoxGeometry(phoneW - 0.26, phoneH - 0.34, 0.032), logicMat));
-
-        const batteryGroup = new THREE.Group();
-        batteryGroup.add(new THREE.Mesh(new THREE.BoxGeometry(phoneW - 0.28, phoneH - 0.42, 0.045), batteryMat));
-
-        const backGroup = new THREE.Group();
-        const bGeo = new THREE.ExtrudeGeometry(roundedShape(phoneW - 0.05, phoneH - 0.05, cornerR - 0.02), { depth: 0.025, bevelEnabled: false });
-        bGeo.center();
-        const bMesh = new THREE.Mesh(bGeo, backGlass);
-        bMesh.rotation.y = Math.PI;
-        backGroup.add(bMesh);
-
-        const cameraGroup = new THREE.Group();
-        const iGeo = new THREE.ExtrudeGeometry(roundedShape(0.68, 0.72, 0.14), { depth: 0.048, bevelEnabled: true, bevelSegments: 3, bevelSize: 0.015, bevelThickness: 0.015 });
-        iGeo.center();
-        const iMesh = new THREE.Mesh(iGeo, islandMat);
-        iMesh.position.set(0.32, 1.06, 0);
-        cameraGroup.add(iMesh);
-
-        const rGeo = new THREE.CylinderGeometry(0.125, 0.125, 0.045, 32); rGeo.rotateX(Math.PI / 2);
-        const lGeo = new THREE.CylinderGeometry(0.09, 0.09, 0.054, 32); lGeo.rotateX(Math.PI / 2);
-        [[0.48, 1.22], [0.48, 0.9], [0.16, 1.06]].forEach(([lx, ly]) => {
-          const r = new THREE.Mesh(rGeo, accentRing); r.position.set(lx, ly, -0.022);
-          const l = new THREE.Mesh(lGeo, lensMat); l.position.set(lx, ly, -0.028);
-          cameraGroup.add(r, l);
+        const bandGeo = new THREE.BoxGeometry(0.032, 0.018, depth + 0.022);
+        [[-phoneW/2+0.004, 1.18], [-phoneW/2+0.004, -1.18], [phoneW/2-0.004, 1.18], [phoneW/2-0.004, -1.18]].forEach(([bx, by]) => {
+          const b = new THREE.Mesh(bandGeo, bandMat); b.position.set(bx, by, 0); frameGroup.add(b);
         });
 
+        const makeBtn = (h) => { const g = new THREE.ExtrudeGeometry(roundedShape(0.052, h, 0.018), { depth: 0.026, bevelEnabled: true, bevelSegments: 2, bevelSize: 0.005, bevelThickness: 0.005 }); g.center(); g.rotateY(Math.PI / 2); return g; };
+        const actB = new THREE.Mesh(makeBtn(0.125), titanium); actB.position.set(-phoneW/2-0.014, 0.86, 0);
+        const vuB = new THREE.Mesh(makeBtn(0.21), titanium); vuB.position.set(-phoneW/2-0.014, 0.56, 0);
+        const vdB = new THREE.Mesh(makeBtn(0.21), titanium); vdB.position.set(-phoneW/2-0.014, 0.28, 0);
+        const pwB = new THREE.Mesh(makeBtn(0.26), titanium); pwB.position.set(phoneW/2+0.014, 0.48, 0);
+        const ccRim = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.3, 0.064), accentRing); ccRim.position.set(phoneW/2+0.006, -0.44, 0);
+        const ccGlass = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.27, 0.044), lensMat); ccGlass.position.set(phoneW/2+0.009, -0.44, 0);
+        frameGroup.add(actB, vuB, vdB, pwB, ccRim, ccGlass);
+
+        const usbcCollarGeo = new THREE.ExtrudeGeometry(roundedShape(0.24, 0.072, 0.034), { depth: 0.014, bevelEnabled: false }); usbcCollarGeo.center(); usbcCollarGeo.rotateX(Math.PI/2);
+        const usbcCollar = new THREE.Mesh(usbcCollarGeo, accentRing); usbcCollar.position.set(0, -phoneH/2-0.009, 0);
+        const usbcCavity = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.02, 0.046), darkMat); usbcCavity.position.set(0, -phoneH/2-0.011, 0);
+        const usbcTongue = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.018, 0.014), copperMat); usbcTongue.position.set(0, -phoneH/2-0.012, 0);
+        frameGroup.add(usbcCollar, usbcCavity, usbcTongue);
+
+        const dotGeo = new THREE.CylinderGeometry(0.01, 0.01, 0.012, 12);
+        for (let i = 0; i < 5; i++) {
+          const dL = new THREE.Mesh(dotGeo, darkMat); dL.position.set(-0.24 - i * 0.048, -phoneH/2-0.01, 0);
+          const dR = new THREE.Mesh(dotGeo, darkMat); dR.position.set(0.24 + i * 0.048, -phoneH/2-0.01, 0);
+          frameGroup.add(dL, dR);
+        }
+
+        // 2. OLED Display + 0.95mm Obsidian Bezel + Earpiece
+        const screenGroup = new THREE.Group();
+        const bezMesh = new THREE.Mesh(new THREE.ShapeGeometry(frameShape(phoneW - 0.045, phoneH - 0.045, cornerR - 0.018, 0.036), 28), bezelMat); bezMesh.position.z = 0.002;
+        const sw = phoneW - 0.11, sh = phoneH - 0.11;
+        const scrGeo = new THREE.ShapeGeometry(roundedShape(sw, sh, cornerR - 0.042), 28);
+        const pA = scrGeo.attributes.position, uvA = new Float32Array(pA.count * 2);
+        for (let i = 0; i < pA.count; i++) { uvA[i*2] = pA.getX(i)/sw + 0.5; uvA[i*2+1] = pA.getY(i)/sh + 0.5; }
+        scrGeo.setAttribute('uv', new THREE.BufferAttribute(uvA, 2));
+        const scrMesh = new THREE.Mesh(scrGeo, screenMat);
+        const earMesh = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.014, 0.006), darkMat); earMesh.position.set(0, phoneH/2 - 0.042, 0.004);
+        screenGroup.add(bezMesh, scrMesh, earMesh);
+
+        // 3. Cover Glass
+        const coverGroup = new THREE.Group();
+        const coverMesh = new THREE.Mesh(new THREE.ShapeGeometry(roundedShape(phoneW - 0.042, phoneH - 0.042, cornerR - 0.018), 28), coverMat);
+        coverMesh.renderOrder = 5; coverGroup.add(coverMesh);
+
+        // 4. Logic Board + A20 Pro SoC + Graphene Vapor Chamber + Taptic Engine
+        const logicGroup = new THREE.Group();
+        logicGroup.add(new THREE.Mesh(new THREE.BoxGeometry(phoneW - 0.24, phoneH - 0.34, 0.024), logicMat));
+        const socCollar = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.42, 0.022), copperMat); socCollar.position.set(0, 0.42, 0.016);
+        const socDie = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.32, 0.028), bezelMat); socDie.position.set(0, 0.42, 0.022);
+        const vapor = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.86, 0.018), copperMat); vapor.position.set(0.06, -0.34, 0.016);
+        const taptic = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.24, 0.028), darkMat); taptic.position.set(0, -1.12, 0.015);
+        logicGroup.add(socCollar, socDie, vapor, taptic);
+
+        // 5. L-Shaped Battery + Copper MagSafe Coil
+        const batteryGroup = new THREE.Group();
+        const batGeo = new THREE.ExtrudeGeometry(createLShapedBatteryShape(), { depth: 0.044, bevelEnabled: true, bevelSegments: 2, bevelSize: 0.008, bevelThickness: 0.008 });
+        batGeo.center();
+        const bPos = batGeo.attributes.position, bUv = new Float32Array(bPos.count * 2);
+        for (let i = 0; i < bPos.count; i++) { bUv[i*2] = bPos.getX(i)/1.15 + 0.5; bUv[i*2+1] = bPos.getY(i)/2.45 + 0.5; }
+        batGeo.setAttribute('uv', new THREE.BufferAttribute(bUv, 2));
+        const batMesh = new THREE.Mesh(batGeo, batteryMat); batMesh.position.set(-0.04, -0.1, 0);
+        const coilMesh = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.026, 12, 48), copperMat); coilMesh.position.set(0, -0.06, -0.032);
+        const alignCoil = new THREE.Mesh(new THREE.BoxGeometry(0.038, 0.14, 0.014), copperMat); alignCoil.position.set(0, -0.45, -0.032);
+        batteryGroup.add(batMesh, coilMesh, alignCoil);
+
+        // 6. Rear Frosted Glass + MagSafe Ring
+        const backGroup = new THREE.Group();
+        const bGeo = new THREE.ExtrudeGeometry(roundedShape(phoneW - 0.052, phoneH - 0.052, cornerR - 0.02), { depth: 0.024, bevelEnabled: true, bevelSegments: 2, bevelSize: 0.004, bevelThickness: 0.004, curveSegments: 28 });
+        bGeo.center(); const bMesh = new THREE.Mesh(bGeo, backGlass); bMesh.rotation.y = Math.PI;
+        const magRing = new THREE.Mesh(new THREE.RingGeometry(0.24, 0.268, 56), accentRing); magRing.position.set(0, -0.05, -0.017); magRing.rotation.y = Math.PI;
+        const magDash = new THREE.Mesh(new THREE.PlaneGeometry(0.028, 0.11), accentRing); magDash.position.set(0, -0.39, -0.017); magDash.rotation.y = Math.PI;
+        const emblem = new THREE.Mesh(new THREE.CircleGeometry(0.075, 32), accentRing); emblem.position.set(0, -0.05, -0.017); emblem.rotation.y = Math.PI;
+        backGroup.add(bMesh, magRing, magDash, emblem);
+
+        // 7. Camera Plateau + Stepped Lathe Lenses + Periscope + Flash + LiDAR
+        const cameraGroup = new THREE.Group();
+        const iGeo = new THREE.ExtrudeGeometry(roundedShape(0.71, 0.75, 0.16), { depth: 0.054, bevelEnabled: true, bevelSegments: 5, bevelSize: 0.018, bevelThickness: 0.018, curveSegments: 24 });
+        iGeo.center(); const iMesh = new THREE.Mesh(iGeo, islandMat); iMesh.position.set(0.305, 1.04, 0); cameraGroup.add(iMesh);
+
+        const outerBezelGeo = createSteppedRingGeo(0.138, 0.104, 0.068);
+        const baffleGeo = new THREE.TorusGeometry(0.095, 0.008, 10, 32);
+        const backGeo = new THREE.CylinderGeometry(0.1, 0.1, 0.032, 32); backGeo.rotateX(Math.PI / 2);
+        const domeGeo = new THREE.SphereGeometry(0.096, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.38); domeGeo.rotateX(-Math.PI / 2);
+        const irisGeo = new THREE.RingGeometry(0.036, 0.058, 7);
+
+        [{ pos: [0.475, 1.21], type: 'main' }, { pos: [0.475, 0.87], type: 'ultra' }, { pos: [0.135, 1.04], type: 'periscope' }].forEach(({ pos: [lx, ly], type }) => {
+          const bezel = new THREE.Mesh(outerBezelGeo, accentRing); bezel.position.set(lx, ly, -0.044);
+          const backing = new THREE.Mesh(backGeo, darkMat); backing.position.set(lx, ly, -0.038);
+          const baffle = new THREE.Mesh(baffleGeo, darkMat); baffle.position.set(lx, ly, -0.056);
+          const dome = new THREE.Mesh(domeGeo, lensMat); dome.position.set(lx, ly, -0.01);
+          cameraGroup.add(bezel, backing, baffle, dome);
+          if (type === 'periscope') {
+            const ois = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.085, 0.018), copperMat); ois.position.set(lx, ly, -0.052);
+            const prism = new THREE.Mesh(new THREE.BoxGeometry(0.082, 0.06, 0.024), bezelMat); prism.position.set(lx, ly, -0.058);
+            cameraGroup.add(ois, prism);
+          } else if (type === 'main') {
+            const iris = new THREE.Mesh(irisGeo, titanium); iris.position.set(lx, ly, -0.058); iris.rotation.y = Math.PI; cameraGroup.add(iris);
+          } else {
+            const elemGeo = new THREE.CylinderGeometry(0.036, 0.036, 0.016, 24); elemGeo.rotateX(Math.PI / 2);
+            const elem = new THREE.Mesh(elemGeo, lensMat); elem.position.set(lx, ly, -0.058); cameraGroup.add(elem);
+          }
+        });
+
+        const flashRimGeo = new THREE.RingGeometry(0.048, 0.06, 28);
+        const flashDiscGeo = new THREE.CylinderGeometry(0.048, 0.048, 0.024, 28); flashDiscGeo.rotateX(Math.PI / 2);
+        const flashRim = new THREE.Mesh(flashRimGeo, accentRing); flashRim.position.set(0.135, 1.28, -0.039); flashRim.rotation.y = Math.PI;
+        const flashMesh = new THREE.Mesh(flashDiscGeo, flashMat); flashMesh.position.set(0.135, 1.28, -0.028);
+        const lidarRim = new THREE.Mesh(flashRimGeo, darkMat); lidarRim.position.set(0.135, 0.8, -0.039); lidarRim.rotation.y = Math.PI;
+        const lidarMesh = new THREE.Mesh(flashDiscGeo, lidarMat); lidarMesh.position.set(0.135, 0.8, -0.028);
+        const micGeo = new THREE.CylinderGeometry(0.015, 0.015, 0.02, 16); micGeo.rotateX(Math.PI / 2);
+        const micMesh = new THREE.Mesh(micGeo, darkMat); micMesh.position.set(0.03, 0.8, -0.03);
+        cameraGroup.add(flashRim, flashMesh, lidarRim, lidarMesh, micMesh);
+
         const layers = { coverGlass: coverGroup, screen: screenGroup, logicBoard: logicGroup, battery: batteryGroup, frame: frameGroup, backGlass: backGroup, cameraIsland: cameraGroup };
-        const baseZ = { coverGlass: 0.088, screen: 0.08, logicBoard: 0.02, battery: -0.022, frame: 0, backGlass: -0.08, cameraIsland: -0.105 };
-        const explodedZ = { coverGlass: 1.05, screen: 0.72, logicBoard: 0.34, battery: 0.04, frame: -0.26, backGlass: -0.62, cameraIsland: -0.95 };
+        const baseZ = { coverGlass: 0.092, screen: 0.084, logicBoard: 0.02, battery: -0.024, frame: 0, backGlass: -0.082, cameraIsland: -0.106 };
+        const explodedZ = { coverGlass: 1.08, screen: 0.74, logicBoard: 0.35, battery: 0.03, frame: -0.28, backGlass: -0.64, cameraIsland: -0.98 };
         Object.keys(layers).forEach((k) => { layers[k].position.z = baseZ[k]; root.add(layers[k]); });
 
         return { root, layers, baseZ, explodedZ, materials: { titanium, backGlass, islandMat, accentRing } };
@@ -708,12 +704,14 @@
         const camera = new THREE.PerspectiveCamera(variant === 'hero' ? 36 : 38, Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight), 0.1, 50);
         camera.position.set(...PRESET_VECTORS.hero);
 
-        scene.add(new THREE.HemisphereLight(0xdce7ff, 0x1a1c17, 0.65));
-        const keyLight = new THREE.DirectionalLight(0xfff4e0, 2.1); keyLight.position.set(4, 6, 5); scene.add(keyLight);
-        const rimLight = new THREE.DirectionalLight(0xd4ff2a, 1.35); rimLight.position.set(-4, 2, -4); scene.add(rimLight);
+        scene.add(new THREE.HemisphereLight(0xdce7ff, 0x1a1c17, 0.72));
+        const keyLight = new THREE.DirectionalLight(0xfff4e0, 2.25); keyLight.position.set(4, 6, 5); scene.add(keyLight);
+        const fillLight = new THREE.DirectionalLight(0xc7dcff, 1.15); fillLight.position.set(-4.5, 2.5, 3.5); scene.add(fillLight);
+        const rimLight = new THREE.DirectionalLight(0xd4ff2a, 1.5); rimLight.position.set(-3.5, 2.5, -4.5); scene.add(rimLight);
         if (!isSoftwareGl) {
           RectAreaLightUniformsLib.init();
-          const soft = new THREE.RectAreaLight(0xffffff, 3.0, 4, 3); soft.position.set(0, 3.5, 3.5); soft.lookAt(0, 0, 0); scene.add(soft);
+          const softFront = new THREE.RectAreaLight(0xffffff, 3.2, 4.2, 3); softFront.position.set(0.5, 3.2, 3.8); softFront.lookAt(0, 0, 0); scene.add(softFront);
+          const softRear = new THREE.RectAreaLight(0xf3f7ff, 2.6, 3.8, 2.8); softRear.position.set(-1.2, 2.4, -3.8); softRear.lookAt(0, 0.5, 0); scene.add(softRear);
         }
 
         const aniso = renderer.capabilities.getMaxAnisotropy();
@@ -743,7 +741,7 @@
           const f = FINISHES.find((x) => x.id === state.finishId) || FINISHES[0];
           centerPhone.materials.titanium.color.set(f.frameHex);
           centerPhone.materials.backGlass.color.set(f.backHex);
-          centerPhone.materials.islandMat.color.set(f.backHex).offsetHSL(0, 0, 0.04);
+          centerPhone.materials.islandMat.color.set(f.backHex).offsetHSL(0, 0, 0.05);
           centerPhone.materials.accentRing.color.set(f.accentHex);
           if (presetChanged && variant === 'studio') {
             targetCam.set(...PRESET_VECTORS[state.cameraPreset]);
@@ -759,8 +757,7 @@
         let curExplode = 0, curScale = 1;
         const clock = new THREE.Clock();
         function tick() {
-          const dt = Math.min(clock.getDelta(), 0.05);
-          const el = clock.getElapsedTime();
+          const dt = Math.min(clock.getDelta(), 0.05), el = clock.getElapsedTime();
           const exTarget = variant === 'hero' ? 0 : state.explodeValue;
           curExplode = THREE.MathUtils.damp(curExplode, exTarget, 7, dt);
           curScale = THREE.MathUtils.damp(curScale, state.isProMax ? 1.07 : 1.0, 8, dt);
@@ -801,7 +798,6 @@
       mount3DStage('hero-3d-stage', 'hero');
       mount3DStage('studio-3d-stage', 'studio');
 
-      /* ---------------- UI RENDERING & STATE SYNC ---------------- */
       function sync3D(presetChanged = false) { stageUpdaters.forEach((fn) => fn(presetChanged)); }
 
       function renderShowcase() {
@@ -849,8 +845,7 @@
       });
 
       function renderStudioControls() {
-        const fin = FINISHES.find((f) => xId(f) === state.finishId) || FINISHES[0];
-        function xId(f) { return f.id; }
+        const fin = FINISHES.find((f) => f.id === state.finishId) || FINISHES[0];
         document.getElementById('studio-hud-badge').innerHTML = `<span class="font-semibold text-white">${state.isProMax ? 'iPhone 18 Pro Max (6.9")' : 'iPhone 18 Pro (6.3")'}</span><span>·</span><span>${fin.shortName}</span>`;
 
         document.getElementById('module-filter-tabs').innerHTML = [['all', 'Все модули'], ['chassis', 'Корпус и экран'], ['camera', 'Камера и чип']].map(([id, label]) =>
@@ -881,7 +876,6 @@
         });
         document.getElementById('spin-toggle-btn').onclick = () => { state.autoSpin = !state.autoSpin; renderStudioControls(); };
 
-        // Telemetry Console
         const visibleMods = state.filterCategory === 'all' ? MODULE_ITEMS : MODULE_ITEMS.filter((m) => m.category === state.filterCategory || m.category === 'all');
         const activeMod = MODULE_ITEMS.find((m) => m.id === state.activeModuleId) || MODULE_ITEMS[0];
         document.getElementById('telemetry-console').innerHTML = `
