@@ -3,62 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>CHEETOS Сыр — 3D Обзор</title>
+<title>CHEETOS Сыр — Liquid 3D</title>
 <style>
-:root{--bg:#0c0907;--card:rgba(28,20,15,.74);--b:rgba(255,136,0,.3);--a:#ff7b00;--g:#ffae00;--t:#f7f3f0;--m:#a6988e}
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--t);overflow-x:hidden;line-height:1.5}
+:root{--t:#fff;--m:rgba(255,235,215,.72)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#090502;color:var(--t);overflow-x:hidden;line-height:1.5}
 canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;touch-action:pan-y}
-.w{position:relative;z-index:2;pointer-events:none;padding:0 20px 80px;max-width:600px;margin:0 auto}
+.grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.08;background-image:radial-gradient(#fff 1px,transparent 0);background-size:3px 3px}
+.w{position:relative;z-index:3;pointer-events:none;padding:0 20px 80px;max-width:600px;margin:0 auto}
 .on{pointer-events:auto}
 .hero{min-height:92vh;display:flex;flex-direction:column;justify-content:space-between;padding:44px 0 28px}
-.bdg{display:inline-block;align-self:flex-start;background:rgba(255,123,0,.18);border:1px solid var(--a);color:var(--g);padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;text-transform:uppercase}
-h1{margin-top:14px;font-size:38px;font-weight:900;line-height:1.05;background:linear-gradient(135deg,#fff 20%,#ffae00 70%,#ff5500 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{color:var(--m);font-size:16px;margin-top:10px;max-width:85%}
+.bdg{display:inline-block;align-self:flex-start;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#ffe4b5;padding:7px 16px;border-radius:30px;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;box-shadow:inset 0 1px 1px rgba(255,255,255,.4)}
+.chrome{margin-top:16px;font-size:44px;font-weight:900;line-height:1.02;letter-spacing:-1.5px;background:linear-gradient(115deg,#fff 10%,#ffd27d 30%,#ff7b00 50%,#fff 70%,#ffae00 90%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shine 4s linear infinite;filter:drop-shadow(0 8px 24px rgba(255,110,0,.45))}
+@keyframes shine{to{background-position:200% center}}
+.sub{color:var(--m);font-size:16px;margin-top:12px;max-width:85%}
 .hint{text-align:center;font-size:12px;color:var(--m)}
-.card{background:var(--card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--b);border-radius:24px;padding:24px;margin-bottom:20px}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,140,0,.06));backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);border:1px solid rgba(255,255,255,.28);border-radius:28px;padding:24px;margin-bottom:20px;box-shadow:0 24px 48px rgba(0,0,0,.45),inset 0 1px 1px rgba(255,255,255,.45),inset 0 -1px 2px rgba(255,130,0,.25)}
 h2{font-size:20px;font-weight:800;margin-bottom:16px}
 .row{margin-bottom:16px}
 .hd{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:6px}
-.val{color:var(--g)}
-.bg{width:100%;height:8px;background:rgba(255,255,255,.08);border-radius:10px;overflow:hidden}
-.fl{height:100%;background:linear-gradient(90deg,var(--a),var(--g));border-radius:10px}
-.it{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.07)}
+.val{color:#ffd27d}
+.bg{width:100%;height:8px;background:rgba(255,255,255,.12);border-radius:10px;overflow:hidden}
+.fl{height:100%;background:linear-gradient(90deg,#ff6a00,#ffd27d);border-radius:10px;box-shadow:0 0 14px rgba(255,170,0,.8)}
+.it{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.12)}
 .it:last-child{border:none;margin:0;padding:0}
-h3{font-size:15px;color:var(--g);margin-bottom:4px}
-p{font-size:14px;color:#d8cfc8}
-button{width:100%;padding:16px;border:none;border-radius:16px;background:linear-gradient(135deg,#ff6a00,#ffae00);color:#140b05;font-size:16px;font-weight:800;cursor:pointer}
-button:active{transform:scale(0.96)}
+h3{font-size:15px;color:#ffd27d;margin-bottom:4px}
+p{font-size:14px;color:rgba(255,245,235,.88)}
+button{width:100%;padding:16px;border:1px solid rgba(255,255,255,.45);border-radius:18px;background:linear-gradient(135deg,rgba(255,130,0,.85),rgba(255,200,70,.9));color:#1a0900;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 12px 28px rgba(255,120,0,.4),inset 0 1px 1px rgba(255,255,255,.7)}
+button:active{transform:scale(.96)}
 .sc{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
-.num{font-size:48px;font-weight:900;color:var(--g);line-height:1}
+.num{font-size:48px;font-weight:900;color:#ffd27d;line-height:1}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
+<div class="grain"></div>
 <div class="w">
 <section class="hero">
 <div>
-<span class="bdg">Личный гастро-обзор</span>
-<h1>CHEETOS<br>КЛАССИЧЕСКИЙ СЫР</h1>
-<p class="sub">Детальный разбор легенды кукурузных снеков в интерактивном 3D.</p>
+<span class="bdg">Liquid 3D Showcase</span>
+<h1 class="chrome">CHEETOS<br>КЛАССИЧЕСКИЙ СЫР</h1>
+<p class="sub">Премиальный обзор кукурузных снеков в стиле жидкого стекла и живых градиентов.</p>
 </div>
 <div class="hint">Покрути 3D-палочку пальцем или листай вниз ↓</div>
 </section>
-<div class="card on">
+<div class="glass on">
 <h2>📊 Дегустационный профиль</h2>
 <div class="row"><div class="hd"><span>Интенсивность сыра</span><span class="val">9.5 / 10</span></div><div class="bg"><div class="fl" style="width:95%"></div></div></div>
 <div class="row"><div class="hd"><span>Громкость хруста</span><span class="val">8.8 / 10</span></div><div class="bg"><div class="fl" style="width:88%"></div></div></div>
 <div class="row"><div class="hd"><span>Таяние во рту</span><span class="val">10 / 10</span></div><div class="bg"><div class="fl" style="width:100%"></div></div></div>
 <div class="row"><div class="hd"><span>Оранжевые пальцы</span><span class="val">9.2 / 10</span></div><div class="bg"><div class="fl" style="width:92%"></div></div></div>
 </div>
-<div class="card on">
+<div class="glass on">
 <h2>🧀 Разбор по фактам</h2>
 <div class="it"><h3>1. Аромат при открытии</h3><p>Мгновенный удар концентрированного чеддера и сладковатой кукурузной основы.</p></div>
 <div class="it"><h3>2. Текстура и структура</h3><p>Воздушная пористая структура: сначала звонкий хруст, а через секунду снек растворяется.</p></div>
 <div class="it"><h3>3. Вкусовой баланс</h3><p>Яркая солоновато-сливочная сырная пудра равномерно покрывает каждую палочку.</p></div>
 <button id="btn">💥 Встряхнуть сырную пудру</button>
 </div>
-<div class="card on">
+<div class="glass on">
 <h2>🏆 Итоговый вердикт</h2>
 <p style="margin-bottom:14px">Эталон среди сырных кукурузных снеков. Идеально под фильм, если рядом есть салфетки.</p>
 <div class="sc">
@@ -72,29 +75,21 @@ const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 let w,h,rx=.25,ry=-.45,drg=false,px=0,py=0,shk=0,sy=0,tm=0;
 function res(){w=cv.width=window.innerWidth;h=cv.height=window.innerHeight;}
 window.onresize=res;res();
-
 const tex=document.createElement('canvas'),tctx=tex.getContext('2d');
-tex.width=tex.height=160;
-tctx.fillStyle='#ff7b00';tctx.fillRect(0,0,160,160);
+tex.width=tex.height=160;tctx.fillStyle='#ff7b00';tctx.fillRect(0,0,160,160);
 for(let i=0;i<1800;i++){
   const x=Math.random()*160,y=Math.random()*160,r=.6+Math.random()*2.6,v=Math.random();
-  tctx.fillStyle=v>.72?'rgba(255,215,60,.55)':v>.4?'rgba(220,75,0,.55)':v>.18?'rgba(255,145,10,.6)':'rgba(155,45,0,.45)';
+  tctx.fillStyle=v>.72?'rgba(255,220,70,.6)':v>.4?'rgba(220,75,0,.55)':'rgba(150,40,0,.45)';
   tctx.beginPath();tctx.arc(x,y,r,0,6.28);tctx.fill();
 }
-for(let i=0;i<450;i++){
-  tctx.fillStyle='rgba(255,240,150,.75)';
-  tctx.fillRect(Math.random()*160,Math.random()*160,1.2,1.2);
-}
 const pat=ctx.createPattern(tex,'repeat');
-
 const pts=Array.from({length:75},(_,i)=>{
-  const t=i/74,u=t*2-1;
-  const bump=Math.sin(t*28)*2.2+Math.cos(t*43)*1.5;
+  const t=i/74,u=t*2-1,bump=Math.sin(t*28)*2.2+Math.cos(t*43)*1.5;
   return{x:u*128,y:Math.sin(t*3.9)*46-u*28+bump,z:Math.cos(t*3.6)*38,r:27*(1-Math.pow(Math.abs(u),2.7))+4+bump*.5};
 });
 const dust=Array.from({length:110},()=>({
   x:(Math.random()-.5)*380,y:(Math.random()-.5)*620,z:(Math.random()-.5)*250,
-  vy:-.45-Math.random()*.5,bx:0,by:0,s:1.4+Math.random()*2.8,c:Math.random()>.35?'#ff9900':'#ffd21f'
+  vy:-.45-Math.random()*.5,bx:0,by:0,s:1.5+Math.random()*2.8,c:Math.random()>.35?'#ffaa00':'#ffe066'
 }));
 document.getElementById('btn').onclick=()=>{shk=18;dust.forEach(d=>{d.bx=(Math.random()-.5)*24;d.by=(Math.random()-.5)*24;});};
 window.onpointerdown=e=>{drg=true;px=e.clientX;py=e.clientY;};
@@ -102,23 +97,22 @@ window.onpointermove=e=>{if(drg){ry+=(e.clientX-px)*.012;rx+=(e.clientY-py)*.012
 window.onpointerup=()=>drg=false;
 window.onscroll=()=>sy=window.scrollY;
 function rot(p,ax,ay){
-  const cy=Math.cos(ay),sny=Math.sin(ay),x1=p.x*cy-p.z*sny,z1=p.z*cy+p.x*sny;
-  const cx=Math.cos(ax),snx=Math.sin(ax);
+  const cy=Math.cos(ay),sny=Math.sin(ay),x1=p.x*cy-p.z*sny,z1=p.z*cy+p.x*sny,cx=Math.cos(ax),snx=Math.sin(ax);
   return{x:x1,y:p.y*cx-z1*snx,z:z1*cx+p.y*snx};
 }
 function draw(){
   requestAnimationFrame(draw);tm+=.022;if(!drg)ry+=.013;
-  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle='#090502';ctx.fillRect(0,0,w,h);
+  const g1=ctx.createRadialGradient(w*(.3+Math.sin(tm*.7)*.2),h*(.35+Math.cos(tm*.5)*.15),10,w*.5,h*.4,Math.max(w,h)*.75);
+  g1.addColorStop(0,'rgba(255,105,0,.48)');g1.addColorStop(.5,'rgba(180,45,0,.22)');g1.addColorStop(1,'rgba(9,5,2,0)');
+  ctx.fillStyle=g1;ctx.fillRect(0,0,w,h);
+  const g2=ctx.createRadialGradient(w*(.7+Math.cos(tm*.6)*.2),h*(.6+Math.sin(tm*.8)*.15),10,w*.6,h*.6,Math.max(w,h)*.65);
+  g2.addColorStop(0,'rgba(255,190,40,.32)');g2.addColorStop(1,'rgba(9,5,2,0)');
+  ctx.fillStyle=g2;ctx.fillRect(0,0,w,h);
   const ox=w/2+(shk>.2?(Math.random()-.5)*shk:0),oy=h*.45+Math.sin(tm)*9-sy*.15;
   if(shk>.1)shk*=.88;
-  const glow=ctx.createRadialGradient(ox,oy,10,ox,oy,190);
-  glow.addColorStop(0,'rgba(255,125,0,.22)');glow.addColorStop(1,'rgba(12,9,7,0)');
-  ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
   const list=new Array();
-  pts.forEach((p,i)=>{
-    const rp=rot(p,rx+sy*.002,ry),sc=430/(430+rp.z);
-    list.push({t:1,z:rp.z,x:ox+rp.x*sc,y:oy+rp.y*sc,r:p.r*sc,i});
-  });
+  pts.forEach((p,i)=>{const rp=rot(p,rx+sy*.002,ry),sc=430/(430+rp.z);list.push({t:1,z:rp.z,x:ox+rp.x*sc,y:oy+rp.y*sc,r:p.r*sc});});
   dust.forEach(d=>{
     d.y+=d.vy+d.by;d.x+=d.bx;d.bx*=.91;d.by*=.91;if(d.y<-320)d.y=320;
     const rd=rot(d,rx*.3,ry*.3),sc=430/(430+rd.z);
@@ -128,16 +122,10 @@ function draw(){
   list.forEach(it=>{
     if(it.t===0){ctx.fillStyle=it.c;ctx.beginPath();ctx.arc(it.x,it.y,it.s,0,6.28);ctx.fill();}
     else{
-      ctx.save();
-      ctx.translate(it.x,it.y);
-      ctx.beginPath();ctx.arc(0,0,it.r,0,6.28);
-      ctx.fillStyle=pat;ctx.fill();
+      ctx.save();ctx.translate(it.x,it.y);ctx.beginPath();ctx.arc(0,0,it.r,0,6.28);ctx.fillStyle=pat;ctx.fill();
       const sh=ctx.createRadialGradient(-it.r*.35,-it.r*.35,it.r*.1,0,0,it.r*1.05);
-      sh.addColorStop(0,'rgba(255,235,140,.42)');
-      sh.addColorStop(.55,'rgba(255,110,0,.15)');
-      sh.addColorStop(1,'rgba(75,20,0,.78)');
-      ctx.fillStyle=sh;ctx.fill();
-      ctx.restore();
+      sh.addColorStop(0,'rgba(255,240,150,.48)');sh.addColorStop(.55,'rgba(255,115,0,.15)');sh.addColorStop(1,'rgba(70,15,0,.82)');
+      ctx.fillStyle=sh;ctx.fill();ctx.restore();
     }
   });
 }
