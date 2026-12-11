@@ -3,121 +3,326 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <!-- Настройки для добавления на экран «Домой» как приложения -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Мой дашборд</title>
+    <title>CHEETOS Сыр — 3D Обзор</title>
     <style>
         :root {
-            --bg: #121212;
-            --card: #1e1e1e;
-            --text: #e0e0e0;
+            --bg: #0c0907;
+            --card: rgba(28, 20, 15, 0.65);
+            --border: rgba(255, 136, 0, 0.25);
             --accent: #ff7b00;
-            --muted: #888888;
+            --accent-glow: #ffae00;
+            --text: #f7f3f0;
+            --muted: #a6988e;
         }
-        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
         body {
             background-color: var(--bg);
             color: var(--text);
-            margin: 0;
-            padding: 20px;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* 3D Холст на заднем плане */
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            touch-action: pan-y;
+        }
+
+        /* Контентный слой поверх 3D */
+        .content {
+            position: relative;
+            z-index: 2;
+            pointer-events: none;
+            padding: 0 20px 80px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .interactive {
+            pointer-events: auto;
+        }
+
+        /* Первый экран */
+        .hero {
+            min-height: 92vh;
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            justify-content: space-between;
+            padding: 50px 0 30px;
         }
-        h1 { font-size: 24px; margin: 10px 0 0; }
+
+        .badge {
+            display: inline-block;
+            align-self: flex-start;
+            background: rgba(255, 123, 0, 0.15);
+            border: 1px solid var(--accent);
+            color: var(--accent-glow);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-title {
+            margin-top: 14px;
+            font-size: 44px;
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #ffffff 20%, #ffae00 70%, #ff5500 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(255, 123, 0, 0.25);
+        }
+
+        .hero-sub {
+            color: var(--muted);
+            font-size: 16px;
+            margin-top: 10px;
+            max-width: 85%;
+        }
+
+        .hint {
+            text-align: center;
+            font-size: 12px;
+            color: var(--muted);
+            opacity: 0.8;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        /* Карточки со стеклом */
         .card {
             background: var(--card);
-            padding: 16px;
-            border-radius: 16px;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
         }
-        .input-group {
+
+        .card h2 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 16px;
             display: flex;
+            align-items: center;
             gap: 8px;
-            margin-bottom: 12px;
         }
-        input {
-            flex: 1;
-            background: #2a2a2a;
-            border: none;
-            padding: 12px;
-            border-radius: 10px;
-            color: var(--text);
-            font-size: 16px;
+
+        /* Шкалы характеристик */
+        .stat-row {
+            margin-bottom: 16px;
         }
-        button {
-            background: var(--accent);
-            color: #fff;
-            border: none;
-            padding: 12px 16px;
-            border-radius: 10px;
-            font-weight: 600;
-            cursor: pointer;
+
+        .stat-row:last-child {
+            margin-bottom: 0;
         }
-        ul { list-style: none; padding: 0; margin: 0; }
-        li {
-            padding: 10px 0;
-            border-bottom: 1px solid #2c2c2c;
+
+        .stat-header {
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
         }
-        li:last-child { border-bottom: none; }
-        .delete { color: var(--muted); cursor: pointer; padding: 4px 8px; }
+
+        .stat-val {
+            color: var(--accent-glow);
+        }
+
+        .bar-bg {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-glow));
+            border-radius: 10px;
+            box-shadow: 0 0 12px rgba(255, 136, 0, 0.6);
+        }
+
+        /* Текст обзора */
+        .review-item {
+            margin-bottom: 14px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .review-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .review-item h3 {
+            font-size: 15px;
+            color: var(--accent-glow);
+            margin-bottom: 4px;
+        }
+
+        .review-item p {
+            font-size: 14px;
+            color: #d8cfc8;
+        }
+
+        /* Интерактивная кнопка */
+        .crunch-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #ff6a00, #ffae00);
+            color: #140b05;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 123, 0, 0.4);
+            transition: transform 0.15s ease;
+        }
+
+        .crunch-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Итоговая оценка */
+        .score-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .score-number {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--accent-glow);
+            line-height: 1;
+        }
+
+        .score-max {
+            font-size: 18px;
+            color: var(--muted);
+        }
     </style>
 </head>
 <body>
 
-    <h1 id="greeting">Привет!</h1>
+    <div id="canvas-container"></div>
 
-    <div class="card">
-        <div class="input-group">
-            <input type="text" id="taskInput" placeholder="Новая задача или заметка...">
-            <button onclick="addTask()">+</button>
+    <div class="content">
+        <!-- Первый экран -->
+        <section class="hero">
+            <div>
+                <span class="badge">Личный гастро-обзор</span>
+                <h1 class="hero-title">CHEETOS<br>КЛАССИЧЕСКИЙ СЫР</h1>
+                <p class="hero-sub">Детальный разбор легенды кукурузных снеков в интерактивном 3D.</p>
+            </div>
+            <div class="hint">Покрути 3D-палочку пальцем или листай вниз ↓</div>
+        </section>
+
+        <!-- Характеристики -->
+        <div class="card interactive">
+            <h2>📊 Дегустационный профиль</h2>
+            
+            <div class="stat-row">
+                <div class="stat-header">
+                    <span>Интенсивность сыра</span>
+                    <span class="stat-val">9.5 / 10</span>
+                </div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 95%;"></div></div>
+            </div>
+
+            <div class="stat-row">
+                <div class="stat-header">
+                    <span>Громкость хруста</span>
+                    <span class="stat-val">8.8 / 10</span>
+                </div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 88%;"></div></div>
+            </div>
+
+            <div class="stat-row">
+                <div class="stat-header">
+                    <span>Таяние во рту</span>
+                    <span class="stat-val">10 / 10</span>
+                </div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div>
+            </div>
+
+            <div class="stat-row">
+                <div class="stat-header">
+                    <span>Оранжевые пальцы (опасность)</span>
+                    <span class="stat-val">9.2 / 10</span>
+                </div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 92%;"></div></div>
+            </div>
         </div>
-        <ul id="taskList"></ul>
+
+        <!-- Текстовый разбор -->
+        <div class="card interactive">
+            <h2>🧀 Разбор по фактам</h2>
+            
+            <div class="review-item">
+                <h3>1. Аромат при открытии</h3>
+                <p>Мгновенный удар концентрированного чеддера и сладковатой кукурузной основы. Узнается с закрытыми глазами.</p>
+            </div>
+
+            <div class="review-item">
+                <h3>2. Текстура и структура</h3>
+                <p>Воздушная пористая структура дает идеальный баланс: сначала звонкий хруст, а через секунду снек буквально растворяется.</p>
+            </div>
+
+            <div class="review-item">
+                <h3>3. Вкусовой баланс</h3>
+                <p>Яркая солоновато-сливочная сырная пудра равномерно покрывает каждую палочку. Остановиться на половине пачки практически невозможно.</p>
+            </div>
+
+            <button class="crunch-btn" onclick="triggerExplosion()">💥 Встряхнуть сырную пудру</button>
+        </div>
+
+        <!-- Вердикт -->
+        <div class="card interactive">
+            <h2>🏆 Итоговый вердикт</h2>
+            <p style="font-size: 14px; color: #d8cfc8; margin-bottom: 14px;">
+                Эталон среди сырных кукурузных снеков. Идеально подходит под фильм или быстрый перекус, если рядом есть салфетки.
+            </p>
+            <div class="score-box">
+                <div>
+                    <div style="font-size: 12px; color: var(--muted); text-transform: uppercase;">Общая оценка</div>
+                    <div style="font-size: 14px; font-weight: 600;">Выбор редакции</div>
+                </div>
+                <div>
+                    <span class="score-number">9.4</span><span class="score-max">/10</span>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <script>
-        // Приветствие по времени суток
-        const hour = new Date().getHours();
-        const greetingEl = document.getElementById('greeting');
-        if (hour < 12) greetingEl.textContent = 'Доброе утро!';
-        else if (hour < 18) greetingEl.textContent = 'Добрый день!';
-        else greetingEl.textContent = 'Добрый вечер!';
-
-        // Работа с сохранением данных в браузере
-        let tasks = JSON.parse(localStorage.getItem('my_local_tasks')) || [];
-
-        function renderTasks() {
-            const list = document.getElementById('taskList');
-            list.innerHTML = '';
-            tasks.forEach((task, index) => {
-                const li = document.createElement('li');
-                li.innerHTML = `
-                    <span>${task}</span>
-                    <span class="delete" onclick="deleteTask(${index})">✕</span>
-                `;
-                list.appendChild(li);
-            });
-            localStorage.setItem('my_local_tasks', JSON.stringify(tasks));
-        }
-
-        function addTask() {
-            const input = document.getElementById('taskInput');
-            if (input.value.trim() !== '') {
-                tasks.push(input.value.trim());
-                input.value = '';
-                renderTasks();
-            }
-        }
-
-        function deleteTask(index) {
-            tasks.splice(index, 1);
-            renderTasks();
-        }
-
-        renderTasks();
-    </script>
-</body>
-</html>
