@@ -28,6 +28,7 @@ h2{font-size:20px;font-weight:800;margin-bottom:16px}
 h3{font-size:15px;color:var(--g);margin-bottom:4px}
 p{font-size:14px;color:#d8cfc8}
 button{width:100%;padding:16px;border:none;border-radius:16px;background:linear-gradient(135deg,#ff6a00,#ffae00);color:#140b05;font-size:16px;font-weight:800;cursor:pointer}
+button:active{transform:scale(0.96)}
 .sc{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
 .num{font-size:48px;font-weight:900;color:var(--g);line-height:1}
 </style>
@@ -94,7 +95,7 @@ function draw(){
   ctx.clearRect(0,0,w,h);
   const ox=w/2+(shk>.2?(Math.random()-.5)*shk:0),oy=h*.45+Math.sin(tm)*10-sy*.15;
   if(shk>.1)shk*=.88;
-  const list=[];
+  const list=new Array();
   pts.forEach((p,i)=>{
     const rp=rot(p,rx+sy*.002,ry),sc=420/(420+rp.z);
     list.push({t:1,z:rp.z,x:ox+rp.x*sc,y:oy+rp.y*sc,r:p.r*sc,i});
