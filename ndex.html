@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Moto 3D Endless</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #111; font-family: sans-serif; user-select: none; }
+        #ui { position: absolute; top: 15px; left: 15px; color: #fff; z-index: 10; pointer-events: none; }
+        #speed { font-size: 28px; font-weight: bold; }
+        #score { font-size: 18px; opacity: 0.8; }
+        #settings-btn {
+            position: absolute; top: 15px; right: 15px; z-index: 20;
+            padding: 10px 15px; background: rgba(0,0,0,0.6); color: #fff;
+            border: 1px solid #fff; border-radius: 8px; font-size: 16px; cursor: pointer;
+        }
+        #settings-modal {
+            display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: rgba(20, 20, 20, 0.95); color: #fff; padding: 25px; border-radius: 12px;
+            border: 1px solid #444; z-index: 30; text-align: center; width: 280px;
+        }
+        .mode-btn {
+            display: block; width: 100%; padding: 12px; margin: 10px 0;
+            background: #2b5876; color: #fff; border: none; border-radius: 6px; font-size: 16px; cursor: pointer;
+        }
+        .mode-btn.active { background: #e65c00; font-weight: bold; }
+        #touch-controls {
+            display: none; position: absolute; bottom: 20px; width: 100%;
+            justify-content: space-between; padding: 0 20px; box-sizing: border-box; z-index: 15;
+        }
+        .touch-btn {
+            width: 80px; height: 80px; background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.5); border-radius: 50%;
+            color: #fff; font-size: 30px; display: flex; align-items: center; justify-content: center;
+        }
+        #game-over {
+            display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: rgba(180, 0, 0, 0.9); color: #fff; padding: 30px; border-radius: 12px;
+            text-align: center; z-index: 40;
+        }
+    </style>
+</head>
+<body>
+
+<div id="ui">
+    <div id="speed">0 км/ч</div>
+    <div id="score">Дистанция: 0 м</div>
+</div>
+
+<button id="settings-btn">⚙️ Управление</button>
+
+<div id="settings-modal">
+    <h3>Выбор управления</h3>
+    <button class="mode-btn active" id="btn-keys">Клавиатура / Экранные стрелки</button>
+    <button class="mode-btn" id="btn-tilt">Наклон телефона (Гироскоп)</button>
+    <button class="mode-btn" style="background:#444; margin-top:20px;" id="close-settings">Закрыть</button>
+</div>
+
+<div id="touch-controls">
+    <div class="touch-btn" id="left-btn">◀</div>
+    <div class="touch-btn" id="right-btn">▶</div>
+</div>
+
+<div id="game-over">
+    <h2>АВАРИЯ!</h2>
+    <p id="final-score"></p>
+    <button class="mode-btn" style="background:#fff; color:#000;" onclick="location.reload()">Заново</button>
+</div>
+
+<script type="importmap">
+    { "imports": { "three": "https://unpkg.com" } }
+</script>
+
+<script type="module">
+    import * as THREE from 'three';
+
+    // 1. Базовая сцена, камера (от 1-го лица) и рендер
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x87ceeb);
+    scene.fog = new THREE.Fog(0x87ceeb, 30, 120);
+
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 150);
+    camera.position.set(0, 1.4, 0); // Высота глаз мотоциклиста
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    // Свет
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+    scene.add(ambientLight);
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
+    dirLight.position.set(10, 20, 10);
+    scene.add(dirLight);
+
+    // 2. Имитация руля мотоцикла (замените на загрузку .glb модели позже)
+    const bikeGroup = new THREE.Group();
+    const handlebar = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.03, 0.03, 0.8),
+        new THREE.MeshStandardMaterial({ color: 0x222222 })
+    );
+    handlebar.rotation.z = Math.PI / 2;
+    handlebar.position.set(0, -0.4, -0.6);
+    bikeGroup.add(handlebar);
+    camera.add(bikeGroup);
+    scene.add(camera);
+
+    // 3. Бесконечная дорога (полотно + разметка)
+    const roadWidth = 10;
+    const roadGeo = new THREE.PlaneGeometry(roadWidth, 300);
+    const roadMat = new THREE.MeshStandardMaterial({ color: 0x333333 });
+    const road = new THREE.Mesh(roadGeo, roadMat);
+    road.rotation.x = -Math.PI / 2;
+    road.position.z = -100;
+    scene.add(road);
+
+    const stripes = [];
+    const stripeGeo = new THREE.PlaneGeometry(0.2, 3);
+    const stripeMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    for (let i = 0; i < 30; i++) {
+        const stripe = new THREE.Mesh(stripeGeo, stripeMat);
+        stripe.rotation.x = -Math.PI / 2;
+        stripe.position.set(0, 0.01, -i * 10);
+        scene.add(stripe);
+        stripes.push(stripe);
+    }
+
+    // 4. Генератор трафика
+    const traffic = [];
+    const carGeo = new THREE.BoxGeometry(1.8, 1.4, 4);
+    const lanes = [-3.2, 0, 3.2]; // 3 полосы движения
+
+    function spawnCar(zPos) {
+        const carMat = new THREE.MeshStandardMaterial({ color: Math.random() * 0xffffff });
+        const car = new THREE.Mesh(carGeo, carMat);
+        const lane = lanes[Math.floor(Math.random() * lanes.length)];
+        car.position.set(lane, 0.7, zPos);
+        scene.add(car);
+        traffic.push(car);
+    }
+
+    for (let i = 1; i <= 6; i++) spawnCar(-i * 35);
+
+    // 5. Управление (Стрелки + Гироскоп)
+    let controlMode = 'keys'; // 'keys' или 'tilt'
+    let steerInput = 0; // от -1 (влево) до 1 (вправо)
+    let tiltGamma = 0;
+    const keys = { left: false, right: false };
+
+    window.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft' || e.key === 'a') keys.left = true;
+        if (e.key === 'ArrowRight' || e.key === 'd') keys.right = true;
+    });
+    window.addEventListener('keyup', e => {
+        if (e.key === 'ArrowLeft' || e.key === 'a') keys.left = false;
+        if (e.key === 'ArrowRight' || e.key === 'd') keys.right = false;
+    });
+
+    // Экранные кнопки для смартфонов
+    const leftBtn = document.getElementById('left-btn');
+    const rightBtn = document.getElementById('right-btn');
+    leftBtn.addEventListener('touchstart', e => { e.preventDefault(); keys.left = true; });
+    leftBtn.addEventListener('touchend', () => keys.left = false);
+    rightBtn.addEventListener('touchstart', e => { e.preventDefault(); keys.right = true; });
+    rightBtn.addEventListener('touchend', () => keys.right = false);
+
+    // Показ экранных стрелок на сенсорных устройствах
+    if ('ontouchstart' in window) document.getElementById('touch-controls').style.display = 'flex';
+
+    // Настройки и запрос доступа к гироскопу (критично для iOS)
+    const modal = document.getElementById('settings-modal');
+    const btnKeys = document.getElementById('btn-keys');
+    const btnTilt = document.getElementById('btn-tilt');
+
+    document.getElementById('settings-btn').onclick = () => modal.style.display = 'block';
+    document.getElementById('close-settings').onclick = () => modal.style.display = 'none';
+
+    btnKeys.onclick = () => {
+        controlMode = 'keys';
+        btnKeys.classList.add('active');
+        btnTilt.classList.remove('active');
+        if ('ontouchstart' in window) document.getElementById('touch-controls').style.display = 'flex';
+    };
+
+    btnTilt.onclick = async () => {
+        // Для iPhone (iOS 13+) требуется явное разрешение пользователя по клику
+        if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+            try {
+                const permission = await DeviceOrientationEvent.requestPermission();
+                if (permission !== 'granted') return alert('Нет доступа к гироскопу');
+            } catch (e) { console.error(e); }
+        }
+        controlMode = 'tilt';
+        btnTilt.classList.add('active');
+        btnKeys.classList.remove('active');
+        document.getElementById('touch-controls').style.display = 'none';
+    };
+
+    window.addEventListener('deviceorientation', e => {
+        if (e.gamma !== null) tiltGamma = e.gamma; // Наклон влево/вправо (-90..90)
+    });
+
+    // 6. Игровой цикл
+    let speed = 0.6; // Базовая скорость
+    let distance = 0;
+    let isGameOver = false;
+
+    function animate() {
+        if (isGameOver) return;
+        requestAnimationFrame(animate);
+
+        // Постепенный разгон
+        speed = Math.min(speed + 0.0002, 1.8);
+        distance += speed;
+
+        // Расчет поворота
+        if (controlMode === 'keys') {
+            steerInput = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+        } else {
+            // Ограничиваем наклон до ±30 градусов для комфортного управления
+            steerInput = Math.max(-1, Math.min(1, tiltGamma / 30));
+        }
+
+        // Смещение мотоцикла по ширине дороги и наклон камеры (крен)
+        camera.position.x += steerInput * 0.12;
+        camera.position.x = Math.max(-roadWidth / 2 + 0.8, Math.min(roadWidth / 2 - 0.8, camera.position.x));
+        
+        // Плавный наклон (roll) при повороте
+        const targetRoll = -steerInput * 0.25;
+        camera.rotation.z += (targetRoll - camera.rotation.z) * 0.1;
+
+        // Динамический угол обзора (эффект скорости)
+        camera.fov = 75 + (speed - 0.6) * 15;
+        camera.updateProjectionMatrix();
+
+        // Движение разметки
+        stripes.forEach(s => {
+            s.position.z += speed;
+            if (s.position.z > 10) s.position.z -= 300;
+        });
+
+        // Движение трафика и проверка столкновений
+        traffic.forEach(car => {
+            car.position.z += speed * 0.65; // Машины едут медленнее мотоцикла
+
