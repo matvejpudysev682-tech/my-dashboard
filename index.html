@@ -6,6 +6,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>CHEETOS Сыр — 3D Обзор</title>
+    <script src="https://cloudflare.com"></script>
     <style>
         :root {
             --bg: #0c0907;
@@ -16,7 +17,6 @@
             --text: #f7f3f0;
             --muted: #a6988e;
         }
-
         * {
             box-sizing: border-box;
             margin: 0;
@@ -24,15 +24,12 @@
             font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
-
         body {
             background-color: var(--bg);
             color: var(--text);
             overflow-x: hidden;
             line-height: 1.5;
         }
-
-        /* 3D Холст на заднем плане */
         #canvas-container {
             position: fixed;
             top: 0;
@@ -42,8 +39,6 @@
             z-index: 1;
             touch-action: pan-y;
         }
-
-        /* Контентный слой поверх 3D */
         .content {
             position: relative;
             z-index: 2;
@@ -52,12 +47,7 @@
             max-width: 600px;
             margin: 0 auto;
         }
-
-        .interactive {
-            pointer-events: auto;
-        }
-
-        /* Первый экран */
+        .interactive { pointer-events: auto; }
         .hero {
             min-height: 92vh;
             display: flex;
@@ -65,7 +55,6 @@
             justify-content: space-between;
             padding: 50px 0 30px;
         }
-
         .badge {
             display: inline-block;
             align-self: flex-start;
@@ -80,7 +69,6 @@
             text-transform: uppercase;
             backdrop-filter: blur(10px);
         }
-
         .hero-title {
             margin-top: 14px;
             font-size: 44px;
@@ -92,14 +80,12 @@
             -webkit-text-fill-color: transparent;
             text-shadow: 0 10px 30px rgba(255, 123, 0, 0.25);
         }
-
         .hero-sub {
             color: var(--muted);
             font-size: 16px;
             margin-top: 10px;
             max-width: 85%;
         }
-
         .hint {
             text-align: center;
             font-size: 12px;
@@ -107,13 +93,10 @@
             opacity: 0.8;
             animation: pulse 2s infinite;
         }
-
         @keyframes pulse {
             0%, 100% { opacity: 0.4; }
             50% { opacity: 1; }
         }
-
-        /* Карточки со стеклом */
         .card {
             background: var(--card);
             backdrop-filter: blur(18px);
@@ -124,7 +107,6 @@
             margin-bottom: 20px;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
         }
-
         .card h2 {
             font-size: 20px;
             font-weight: 800;
@@ -133,16 +115,8 @@
             align-items: center;
             gap: 8px;
         }
-
-        /* Шкалы характеристик */
-        .stat-row {
-            margin-bottom: 16px;
-        }
-
-        .stat-row:last-child {
-            margin-bottom: 0;
-        }
-
+        .stat-row { margin-bottom: 16px; }
+        .stat-row:last-child { margin-bottom: 0; }
         .stat-header {
             display: flex;
             justify-content: space-between;
@@ -150,11 +124,7 @@
             font-weight: 600;
             margin-bottom: 6px;
         }
-
-        .stat-val {
-            color: var(--accent-glow);
-        }
-
+        .stat-val { color: var(--accent-glow); }
         .bar-bg {
             width: 100%;
             height: 8px;
@@ -162,39 +132,31 @@
             border-radius: 10px;
             overflow: hidden;
         }
-
         .bar-fill {
             height: 100%;
             background: linear-gradient(90deg, var(--accent), var(--accent-glow));
             border-radius: 10px;
             box-shadow: 0 0 12px rgba(255, 136, 0, 0.6);
         }
-
-        /* Текст обзора */
         .review-item {
             margin-bottom: 14px;
             padding-bottom: 14px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.07);
         }
-
         .review-item:last-child {
             margin-bottom: 0;
             padding-bottom: 0;
             border-bottom: none;
         }
-
         .review-item h3 {
             font-size: 15px;
             color: var(--accent-glow);
             margin-bottom: 4px;
         }
-
         .review-item p {
             font-size: 14px;
             color: #d8cfc8;
         }
-
-        /* Интерактивная кнопка */
         .crunch-btn {
             width: 100%;
             padding: 16px;
@@ -208,26 +170,19 @@
             box-shadow: 0 10px 25px rgba(255, 123, 0, 0.4);
             transition: transform 0.15s ease;
         }
-
-        .crunch-btn:active {
-            transform: scale(0.96);
-        }
-
-        /* Итоговая оценка */
+        .crunch-btn:active { transform: scale(0.96); }
         .score-box {
             display: flex;
             align-items: center;
             justify-content: space-between;
             margin-top: 10px;
         }
-
         .score-number {
             font-size: 48px;
             font-weight: 900;
             color: var(--accent-glow);
             line-height: 1;
         }
-
         .score-max {
             font-size: 18px;
             color: var(--muted);
@@ -239,7 +194,6 @@
     <div id="canvas-container"></div>
 
     <div class="content">
-        <!-- Первый экран -->
         <section class="hero">
             <div>
                 <span class="badge">Личный гастро-обзор</span>
@@ -249,10 +203,8 @@
             <div class="hint">Покрути 3D-палочку пальцем или листай вниз ↓</div>
         </section>
 
-        <!-- Характеристики -->
         <div class="card interactive">
             <h2>📊 Дегустационный профиль</h2>
-            
             <div class="stat-row">
                 <div class="stat-header">
                     <span>Интенсивность сыра</span>
@@ -260,7 +212,6 @@
                 </div>
                 <div class="bar-bg"><div class="bar-fill" style="width: 95%;"></div></div>
             </div>
-
             <div class="stat-row">
                 <div class="stat-header">
                     <span>Громкость хруста</span>
@@ -268,7 +219,6 @@
                 </div>
                 <div class="bar-bg"><div class="bar-fill" style="width: 88%;"></div></div>
             </div>
-
             <div class="stat-row">
                 <div class="stat-header">
                     <span>Таяние во рту</span>
@@ -276,7 +226,6 @@
                 </div>
                 <div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div>
             </div>
-
             <div class="stat-row">
                 <div class="stat-header">
                     <span>Оранжевые пальцы (опасность)</span>
@@ -286,29 +235,23 @@
             </div>
         </div>
 
-        <!-- Текстовый разбор -->
         <div class="card interactive">
             <h2>🧀 Разбор по фактам</h2>
-            
             <div class="review-item">
                 <h3>1. Аромат при открытии</h3>
                 <p>Мгновенный удар концентрированного чеддера и сладковатой кукурузной основы. Узнается с закрытыми глазами.</p>
             </div>
-
             <div class="review-item">
                 <h3>2. Текстура и структура</h3>
                 <p>Воздушная пористая структура дает идеальный баланс: сначала звонкий хруст, а через секунду снек буквально растворяется.</p>
             </div>
-
             <div class="review-item">
                 <h3>3. Вкусовой баланс</h3>
                 <p>Яркая солоновато-сливочная сырная пудра равномерно покрывает каждую палочку. Остановиться на половине пачки практически невозможно.</p>
             </div>
-
             <button class="crunch-btn" onclick="triggerExplosion()">💥 Встряхнуть сырную пудру</button>
         </div>
 
-        <!-- Вердикт -->
         <div class="card interactive">
             <h2>🏆 Итоговый вердикт</h2>
             <p style="font-size: 14px; color: #d8cfc8; margin-bottom: 14px;">
@@ -326,3 +269,12 @@
         </div>
     </div>
 
+    <script>
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x0c0907, 0.035);
+
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0, 8.5);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
